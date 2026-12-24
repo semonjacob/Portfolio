@@ -1,0 +1,71 @@
+/* Shared structure for the brand pages. Each page sets its own colours, type and layout. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; }
+img, iframe { display: block; max-width: 100%; border: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 10; padding: 12px 18px; background: var(--accent); color: var(--on-accent); }
+.skip:focus { top: 12px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+.top a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-weight: 600; }
+.top a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.pill { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; transition: background .25s; }
+.pill:hover { background: var(--accent-hover); }
+.pill svg { flex: none; }
+
+/* A film: poster link with a short caption */
+.film { display: block; text-decoration: none; }
+.film-poster { position: relative; display: block; overflow: hidden; border-radius: var(--radius); aspect-ratio: 16 / 9; background: var(--poster); }
+.film-poster img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s cubic-bezier(.16, 1, .3, 1); }
+.film:hover .film-poster img { scale: 1.04; }
+.film-play { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--on-accent); transition: scale .4s cubic-bezier(.16, 1, .3, 1); }
+.film:hover .film-play { scale: 1.12; }
+.film h3 { margin-top: 16px; }
+.film p { margin-top: 4px; }
+.film.tall .film-poster { aspect-ratio: 9 / 16; }
+
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-block: 6px 20px; padding-inline: max(24px, (100vw - 1240px) / 2); scroll-padding-inline: max(24px, (100vw - 1240px) / 2); scrollbar-color: var(--accent) transparent; }
+.rail > * { flex: none; scroll-snap-align: start; }
+
+/* Player */
+.player { width: min(1100px, 100vw - 32px, (100dvh - 130px) * 16 / 9); max-width: none; max-height: none; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; background: var(--player); color: #fff; }
+.player.is-tall { width: min(420px, 100vw - 32px, (100dvh - 130px) * 9 / 16); }
+.player::backdrop { background: rgb(0 0 0 / .82); }
+.player-screen { aspect-ratio: 16 / 9; background: #000; }
+.is-tall .player-screen { aspect-ratio: 9 / 16; }
+.player-screen iframe { width: 100%; height: 100%; }
+.player-bar { display: flex; align-items: center; gap: 16px; padding: 8px 10px 8px 20px; }
+.player-title { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-source { display: grid; place-items: center; min-height: 44px; white-space: nowrap; }
+.player-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(255 255 255 / .14); }
+.player-close:hover { background: rgb(255 255 255 / .28); }
+
+/* Link to the other brand */
+.next { display: block; text-decoration: none; }
+.next .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 72px; }
+.next svg { flex: none; transition: translate .5s cubic-bezier(.16, 1, .3, 1); }
+.next:hover svg { translate: 14px 0; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 28px; font-size: .9rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.foot p { align-self: center; }
+
+@media (max-width: 700px) {
+    .wrap { width: calc(100% - 32px); }
+    .rail { padding-inline: 16px; scroll-padding-inline: 16px; }
+    .next .wrap { padding-block: 48px; }
+    .player-bar { padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

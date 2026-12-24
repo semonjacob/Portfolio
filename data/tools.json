@@ -30,16 +30,10 @@
     "url": "https://www.adobe.com/products/illustrator.html"
   },
   {
-    "name": "Leonardo AI",
-    "icon": "Leo",
-    "color": "#7c3aed",
-    "url": "https://leonardo.ai/"
-  },
-  {
-    "name": "PixVerse",
-    "icon": "Pix",
-    "color": "#2563eb",
-    "url": "https://pixverse.ai/"
+    "name": "Lightroom",
+    "icon": "Lr",
+    "color": "#001e36",
+    "url": "https://www.adobe.com/products/photoshop-lightroom.html"
   },
   {
     "name": "Canva",
@@ -54,27 +48,45 @@
     "url": "https://www.capcut.com/"
   },
   {
-    "name": "Adobe Firefly",
-    "icon": "Ff",
-    "color": "#e05600",
-    "url": "https://firefly.adobe.com/"
-  },
-  {
-    "name": "Audition",
-    "icon": "Au",
-    "color": "#002c3a",
-    "url": "https://www.adobe.com/products/audition.html"
-  },
-  {
-    "name": "Lightroom",
-    "icon": "Lr",
-    "color": "#001e36",
-    "url": "https://www.adobe.com/products/photoshop-lightroom.html"
-  },
-  {
     "name": "Figma",
     "icon": "Fg",
     "color": "#a855f7",
     "url": "https://www.figma.com"
+  },
+  {
+    "name": "Claude",
+    "icon": "Cl",
+    "color": "#d97757",
+    "url": "https://claude.ai/"
+  },
+  {
+    "name": "ChatGPT",
+    "icon": "GPT",
+    "color": "#000000",
+    "url": "https://chatgpt.com/"
+  },
+  {
+    "name": "Google Flow",
+    "icon": "Fl",
+    "color": "#000000",
+    "url": "https://flow.google/"
+  },
+  {
+    "name": "ElevenLabs",
+    "icon": "11",
+    "color": "#000000",
+    "url": "https://elevenlabs.io/"
+  },
+  {
+    "name": "Leonardo AI",
+    "icon": "Leo",
+    "color": "#7c3aed",
+    "url": "https://leonardo.ai/"
+  },
+  {
+    "name": "PixVerse",
+    "icon": "Pix",
+    "color": "#2563eb",
+    "url": "https://pixverse.ai/"
   }
 ]
