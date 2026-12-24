@@ -314,4 +314,34 @@
         send.disabled = false;
         send.textContent = 'Send message';
     });
+
+    // ----- The header: its playhead slides to the section being read -----
+    const top = $('.top');
+    const marks = [...top.querySelectorAll('nav a')].map((link) => ({ link, section: $(link.getAttribute('href')) }));
+    let queued = false;
+    const place = () => {
+        queued = false;
+        const bar = top.getBoundingClientRect();
+        const line = bar.bottom + innerHeight * 0.25;
+        const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+        const now = atEnd ? marks.at(-1) : marks.findLast((m) => m.section.getBoundingClientRect().top <= line);
+        marks.forEach((m) => {
+            if (m === now) m.link.setAttribute('aria-current', 'true');
+            else m.link.removeAttribute('aria-current');
+        });
+        top.classList.toggle('is-moving', scrollY > 8);
+        top.classList.toggle('has-mark', Boolean(now));
+        if (now) {
+            const box = now.link.getBoundingClientRect();
+            top.style.setProperty('--mark', `${box.left - bar.left + box.width / 2}px`);
+        }
+    };
+    const queue = () => {
+        if (!queued) requestAnimationFrame(place);
+        queued = true;
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    document.fonts?.ready.then(queue);
+    place();
 })();
