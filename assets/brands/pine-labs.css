@@ -46,6 +46,28 @@ h1 { font-size: clamp(3.4rem, 7.4vw, 6rem); font-weight: 500; line-height: .96; 
 .codeplay .head p, .codeplay .film p { color: #d6ceff; }
 .codeplay-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px; align-items: end; }
 
+/* One finished frame taken apart. data-step on .made says how many layers are on */
+.made { padding-block: 104px 0; }
+.made-grid { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 7fr); gap: 20px 32px; align-items: end; }
+.made-shot { position: relative; grid-row: 1 / span 2; overflow: hidden; border-radius: 32px; aspect-ratio: 16 / 9; background: var(--poster); }
+.made-shot img { position: absolute; width: 100%; height: auto; transition: translate .8s cubic-bezier(.16, 1, .3, 1), clip-path .9s cubic-bezier(.6, 0, .2, 1); }
+.made-shot .made-lamp { left: 0; top: 16.74%; width: 13.25%; }
+.made-shot .made-plant { left: 83.33%; top: 76.3%; width: 16.67%; transition-delay: .15s; }
+.made-shot .made-card { left: 7.42%; top: 70.96%; width: 30.25%; }
+.made-colour { clip-path: inset(0); }
+.made[data-step="0"] .made-colour { clip-path: inset(0 100% 0 0); }
+.made:is([data-step="0"], [data-step="1"]) .made-lamp { translate: -105% 0; }
+.made:is([data-step="0"], [data-step="1"]) .made-plant { translate: 0 150%; }
+.made:not([data-step="3"]) .made-card { translate: 0 200%; }
+.made-steps { display: grid; gap: 6px; align-self: start; margin: 0; padding: 0; list-style: none; }
+.made-steps button { display: block; width: 100%; padding: 14px 20px; border: 0; border-radius: 20px; background: none; color: var(--soft); text-align: left; transition: background .25s, color .25s; }
+.made-steps strong { display: block; font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; color: var(--ink); }
+.made-steps span { font-size: .95rem; line-height: 1.4; }
+.made-steps button:hover { background: #e3e9df; }
+.made-steps button[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+.made .pill { justify-self: start; background: var(--green); color: #fff; }
+.made .pill:hover { background: var(--green-2); }
+
 .diwali { padding-block: 104px 0; }
 .diwali-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 24px; }
 .diwali-grid .film { grid-column: span 2; } .diwali-grid .wide { grid-column: span 3; }
@@ -94,6 +116,9 @@ h1 { font-size: clamp(3.4rem, 7.4vw, 6rem); font-weight: 500; line-height: .96; 
     .grade { border-radius: 20px; }
     .strips { padding-bottom: 56px; }
     .codeplay-grid { grid-template-columns: 1fr; }
+    .made { padding-top: 72px; }
+    .made-grid { grid-template-columns: minmax(0, 1fr); }
+    .made-shot { grid-row: auto; border-radius: 20px; }
     .diwali-grid .film, .diwali-grid .wide { grid-column: span 6; }
     .graphics { padding-bottom: 72px; }
     .graphics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }

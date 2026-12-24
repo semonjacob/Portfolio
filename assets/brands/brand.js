@@ -148,6 +148,36 @@
         }
     }
 
+    // ----- How I made it: builds the shot once in view, then the steps are buttons -----
+    const made = $('#made');
+    if (made) {
+        const steps = $$('.made-steps button', made);
+        let timer = 0;
+        const show = (n) => {
+            made.dataset.step = n;
+            steps.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+        };
+        steps.forEach((b, i) => b.addEventListener('click', () => {
+            clearTimeout(timer);
+            timer = -1;
+            show(i);
+        }));
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            show(0);
+            const watch = new IntersectionObserver((entries) => {
+                if (!entries.at(-1).isIntersecting) return;
+                watch.disconnect();
+                const next = (n) => {
+                    if (timer === -1) return;
+                    show(n);
+                    if (n < steps.length - 1) timer = setTimeout(next, 1700, n + 1);
+                };
+                if (timer !== -1) timer = setTimeout(next, 1100, 1);
+            }, { threshold: 0.6 });
+            watch.observe($('.made-shot', made));
+        }
+    }
+
     // ----- Episode picker -----
     const stage = $('#stage');
     if (stage) {
