@@ -107,7 +107,8 @@
     "description": "Edited a news-style ministry short with AI-generated visuals, motion graphics, color grading, and audio enhancement.",
     "thumbnail": "https://img.youtube.com/vi/fZVAv9gGYIs/hqdefault.jpg",
     "videoUrl": "https://www.youtube.com/embed/fZVAv9gGYIs",
-    "externalUrl": "https://youtube.com/shorts/fZVAv9gGYIs?si=U0qyTCp7Dqwv4qGO"
+    "externalUrl": "https://youtube.com/shorts/fZVAv9gGYIs?si=U0qyTCp7Dqwv4qGO",
+    "hidden": true
   },
   {
     "id": "jr-ai-sh02",
@@ -151,7 +152,8 @@
     "description": "Delivered complete post-production with AI visual integration, color correction, and clean audio editing.",
     "thumbnail": "https://img.youtube.com/vi/fm3BMQjlB0A/hqdefault.jpg",
     "videoUrl": "https://www.youtube.com/embed/fm3BMQjlB0A",
-    "externalUrl": "https://youtube.com/shorts/fm3BMQjlB0A?si=RD2IQH12-d4HFUzU"
+    "externalUrl": "https://youtube.com/shorts/fm3BMQjlB0A?si=RD2IQH12-d4HFUzU",
+    "hidden": true
   },
   {
     "id": "jr-ai-sh06",
@@ -173,7 +175,8 @@
     "description": "Produced an engaging ministry short with AI-assisted visuals, smooth transitions, and color grading.",
     "thumbnail": "https://img.youtube.com/vi/5L4vf_xgLSg/hqdefault.jpg",
     "videoUrl": "https://www.youtube.com/embed/5L4vf_xgLSg",
-    "externalUrl": "https://youtube.com/shorts/5L4vf_xgLSg?si=UEtMlD3EkWCh_y70"
+    "externalUrl": "https://youtube.com/shorts/5L4vf_xgLSg?si=UEtMlD3EkWCh_y70",
+    "hidden": true
   },
   {
     "id": "jr-ai-sh08",
@@ -286,39 +289,6 @@
     "externalUrl": "https://youtube.com/shorts/eKoptUxjfdU?si=_uQfzfF9MotCU6VK"
   },
   {
-    "id": "jr-ai-st02",
-    "organization": "Jesus Redeems Ministry-Media",
-    "track": "AI Generated",
-    "title": "AI Visual Storytelling 2",
-    "client": "Jesus Redeems Ministry-Media",
-    "description": "Created a narrative-focused AI visual story using dynamic editing, color grading, and creative motion graphics.",
-    "thumbnail": "https://img.youtube.com/vi/9-QgEJI5IxI/hqdefault.jpg",
-    "videoUrl": "https://www.youtube.com/embed/9-QgEJI5IxI",
-    "externalUrl": "https://youtube.com/shorts/9-QgEJI5IxI?si=KjiiM_bLsAH4KAAA"
-  },
-  {
-    "id": "jr-ai-st03",
-    "organization": "Jesus Redeems Ministry-Media",
-    "track": "AI Generated",
-    "title": "AI Visual Storytelling 3",
-    "client": "Jesus Redeems Ministry-Media",
-    "description": "Designed a cinematic AI storytelling experience with polished editing and engaging visual sequences.",
-    "thumbnail": "https://img.youtube.com/vi/SWxApwE7-U4/hqdefault.jpg",
-    "videoUrl": "https://www.youtube.com/embed/SWxApwE7-U4",
-    "externalUrl": "https://youtube.com/shorts/SWxApwE7-U4?si=TBMY-o0RV_qZnyAd"
-  },
-  {
-    "id": "jr-ai-st04",
-    "organization": "Jesus Redeems Ministry-Media",
-    "track": "AI Generated",
-    "title": "AI Visual Storytelling 4",
-    "client": "Jesus Redeems Ministry-Media",
-    "description": "Crafted a short-form AI visual narrative with professional post-production, sound refinement, and cinematic pacing.",
-    "thumbnail": "https://img.youtube.com/vi/SWxApwE7-U4/hqdefault.jpg",
-    "videoUrl": "https://www.youtube.com/embed/SWxApwE7-U4",
-    "externalUrl": "https://youtube.com/shorts/SWxApwE7-U4?si=RjFF-BGA7TRIs0co"
-  },
-  {
     "id": "jr-gfx-001",
     "organization": "Jesus Redeems Ministry-Media",
     "track": "Graphic / Photo",
@@ -327,7 +297,7 @@
     "description": "Custom typography, event flyers, and social media graphics designed in Photoshop and Illustrator for church outreach.",
     "thumbnail": "assets/images/profile.jpg",
     "videoUrl": "",
-    "externalUrl": "https://semonjacob.github.io/Portfolio/"
+    "externalUrl": ""
   },
   {
     "id": "pl-codeplay-01",
@@ -491,8 +461,8 @@
     "client": "Freelance Works",
     "description": "Fast-paced TikTok and Instagram Reel video editing with sound design, kinetic text captions, and color grading.",
     "thumbnail": "assets/images/portfolio1.jpg.jpg",
-    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
-    "externalUrl": "https://semonjacob.github.io/Portfolio/"
+    "videoUrl": "",
+    "externalUrl": ""
   },
   {
     "id": "fl-002",
@@ -503,7 +473,7 @@
     "description": "Custom AI-generated character art, video B-roll enhancement, and voiceover synchronization.",
     "thumbnail": "assets/images/portfolio1.jpg.jpg",
     "videoUrl": "",
-    "externalUrl": "https://semonjacob.github.io/Portfolio/"
+    "externalUrl": ""
   },
   {
     "id": "fl-003",
@@ -514,6 +484,6 @@
     "description": "High-end photographic color correction, skin retouching, and custom music album cover art.",
     "thumbnail": "assets/images/profile.jpg",
     "videoUrl": "",
-    "externalUrl": "https://semonjacob.github.io/Portfolio/"
+    "externalUrl": ""
   }
 ]

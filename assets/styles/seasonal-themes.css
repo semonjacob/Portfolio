@@ -410,10 +410,22 @@ html[data-theme="light"][data-season="christmas"] .seasonal-hud-trigger {
     color: #0369a1;
 }
 
+/* Phones: icon-only button so the header fits */
+@media (max-width: 600px) {
+    .seasonal-hud-trigger {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+    #seasonalHudLabel {
+        display: none;
+    }
+}
+
 /* Seasonal Dropdown Menu */
 .seasonal-dropdown-menu {
     position: absolute;
-    bottom: calc(100% + 8px);
+    top: calc(100% + 8px);
     right: 0;
     min-width: 200px;
     background: #0d1117;

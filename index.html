@@ -11,8 +11,17 @@
     <!-- Open Graph & Twitter Card -->
     <meta property="og:title" content="Semon Jacob | Portfolio">
     <meta property="og:description" content="Multimedia Creator, Video Editor, and AI Media Specialist.">
-    <meta property="og:image" content="assets/images/profile.jpg">
+    <meta property="og:image" content="https://semonjacob.github.io/Portfolio/assets/images/profile.jpg">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="1280">
+    <meta property="og:image:alt" content="Semon Jacob">
+    <meta property="og:url" content="https://semonjacob.github.io/Portfolio/">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Tab icon -->
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3736,9 +3745,20 @@
             .hero-content h1 {
                 font-size: 2.8rem;
             }
+        }
 
+        /* Navigation switches to the MENU drawer before the full menu runs out of room */
+        @media (max-width: 1200px) {
             .mobile-toggle {
                 display: inline-flex;
+            }
+
+            .nav-container {
+                gap: 10px;
+            }
+
+            .nav-brand {
+                margin-right: auto;
             }
 
             /* Slide-in Drawer Backdrop */
@@ -3966,6 +3986,22 @@
                 background: var(--accent-pink);
                 box-shadow: 0 0 20px rgba(255, 46, 126, 0.4);
                 color: #ffffff;
+            }
+        }
+
+        /* Keep the header and camera info row inside small screens */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 10px 16px;
+            }
+            .nav-brand {
+                font-size: 0.95rem;
+                white-space: nowrap;
+            }
+            .viewfinder-osd,
+            .viewfinder-osd .osd-status {
+                flex-wrap: wrap;
+                gap: 8px 14px;
             }
         }
 
@@ -4759,7 +4795,7 @@
         }
 
         /* Mobile Drawer in Light Mode */
-        @media (max-width: 900px) {
+        @media (max-width: 1200px) {
             html[data-theme="light"] .nav-menu {
                 background: #ffffff !important;
                 border-left: 1px solid #cbd5e1 !important;
@@ -5198,7 +5234,6 @@
                 <div class="tool-rack">
                     <div class="tool-rack-title">
                         <span>PREFERRED CREATIVE RACK</span>
-                        <span style="color: var(--accent-cyan);"><i class="fas fa-file-code"></i> FED FROM /data/tools.json or tools.txt</span>
                     </div>
                     <div class="tool-marquee-container">
                         <div class="tool-track" id="toolTrack">
@@ -5720,20 +5755,20 @@
                             <p>Shoot + Edit / Multi-camera interview shoot and event highlights</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1bgrEVc_tjEPP3Ua727xtL9ZTcJvDjKm3=w800');" onclick="openDriveVideoModal('1bgrEVc_tjEPP3Ua727xtL9ZTcJvDjKm3', 'CodePLAY BANGALORE (Nirupama\'s Team)')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1bgrEVc_tjEPP3Ua727xtL9ZTcJvDjKm3=w800" onclick="openDriveVideoModal('1bgrEVc_tjEPP3Ua727xtL9ZTcJvDjKm3', 'CodePLAY BANGALORE (Nirupama\'s Team)')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="cp_bgl_bf1">
-                                        <div class="bfaf-image-area" id="img_cp_bgl_bf1" style="background-image: url('assets/stills/cp_bgl/cp_bgl_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_bgl_bf1" data-bg="assets/stills/cp_bgl/cp_bgl_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="cp_bgl_af1">
-                                        <div class="bfaf-image-area" id="img_cp_bgl_af1" style="background-image: url('assets/stills/cp_bgl/cp_bgl_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_bgl_af1" data-bg="assets/stills/cp_bgl/cp_bgl_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5741,13 +5776,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="cp_bgl_bf2">
-                                        <div class="bfaf-image-area" id="img_cp_bgl_bf2" style="background-image: url('assets/stills/cp_bgl/cp_bgl_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_bgl_bf2" data-bg="assets/stills/cp_bgl/cp_bgl_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="cp_bgl_af2">
-                                        <div class="bfaf-image-area" id="img_cp_bgl_af2" style="background-image: url('assets/stills/cp_bgl/cp_bgl_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_bgl_af2" data-bg="assets/stills/cp_bgl/cp_bgl_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5764,20 +5799,20 @@
                             <p>Shoot + Edit / Multi-camera interview shoot and event highlights</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1b4M_YLCFvyCsrgeRBMw5IViVqaYZ5RqI=w800');" onclick="openDriveVideoModal('1b4M_YLCFvyCsrgeRBMw5IViVqaYZ5RqI', 'CodePLAY NOIDA (Nirupama\'s Team)')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1b4M_YLCFvyCsrgeRBMw5IViVqaYZ5RqI=w800" onclick="openDriveVideoModal('1b4M_YLCFvyCsrgeRBMw5IViVqaYZ5RqI', 'CodePLAY NOIDA (Nirupama\'s Team)')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="cp_noida_bf1">
-                                        <div class="bfaf-image-area" id="img_cp_noida_bf1" style="background-image: url('assets/stills/cp_noida/cp_noida_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_noida_bf1" data-bg="assets/stills/cp_noida/cp_noida_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="cp_noida_af1">
-                                        <div class="bfaf-image-area" id="img_cp_noida_af1" style="background-image: url('assets/stills/cp_noida/cp_noida_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_noida_af1" data-bg="assets/stills/cp_noida/cp_noida_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5785,13 +5820,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="cp_noida_bf2">
-                                        <div class="bfaf-image-area" id="img_cp_noida_bf2" style="background-image: url('assets/stills/cp_noida/cp_noida_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_noida_bf2" data-bg="assets/stills/cp_noida/cp_noida_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="cp_noida_af2">
-                                        <div class="bfaf-image-area" id="img_cp_noida_af2" style="background-image: url('assets/stills/cp_noida/cp_noida_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_cp_noida_af2" data-bg="assets/stills/cp_noida/cp_noida_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5808,20 +5843,20 @@
                             <p>Festive Corporate Storytelling & Color Grading Profile</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1S16EJ9kzr4XwcRLLjlpLYePCKUujO18J=w800');" onclick="openDriveVideoModal('1S16EJ9kzr4XwcRLLjlpLYePCKUujO18J', 'Diwali People\'s Stories — Episode 1')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1S16EJ9kzr4XwcRLLjlpLYePCKUujO18J=w800" onclick="openDriveVideoModal('1S16EJ9kzr4XwcRLLjlpLYePCKUujO18J', 'Diwali People\'s Stories — Episode 1')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep1_bf1">
-                                        <div class="bfaf-image-area" id="img_diwali_ep1_bf1" style="background-image: url('assets/stills/diwali_ep1/diwali_ep1_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep1_bf1" data-bg="assets/stills/diwali_ep1/diwali_ep1_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep1_af1">
-                                        <div class="bfaf-image-area" id="img_diwali_ep1_af1" style="background-image: url('assets/stills/diwali_ep1/diwali_ep1_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep1_af1" data-bg="assets/stills/diwali_ep1/diwali_ep1_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5829,13 +5864,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep1_bf2">
-                                        <div class="bfaf-image-area" id="img_diwali_ep1_bf2" style="background-image: url('assets/stills/diwali_ep1/diwali_ep1_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep1_bf2" data-bg="assets/stills/diwali_ep1/diwali_ep1_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep1_af2">
-                                        <div class="bfaf-image-area" id="img_diwali_ep1_af2" style="background-image: url('assets/stills/diwali_ep1/diwali_ep1_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep1_af2" data-bg="assets/stills/diwali_ep1/diwali_ep1_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5852,20 +5887,20 @@
                             <p>Festive Corporate Storytelling & Color Grading Profile</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1EN8hBcL7mn_26x6IYP5OSR3seY8DHodc=w800');" onclick="openDriveVideoModal('1EN8hBcL7mn_26x6IYP5OSR3seY8DHodc', 'Diwali People\'s Stories — Episode 2')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1EN8hBcL7mn_26x6IYP5OSR3seY8DHodc=w800" onclick="openDriveVideoModal('1EN8hBcL7mn_26x6IYP5OSR3seY8DHodc', 'Diwali People\'s Stories — Episode 2')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep2_bf1">
-                                        <div class="bfaf-image-area" id="img_diwali_ep2_bf1" style="background-image: url('assets/stills/diwali_ep2/diwali_ep2_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep2_bf1" data-bg="assets/stills/diwali_ep2/diwali_ep2_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep2_af1">
-                                        <div class="bfaf-image-area" id="img_diwali_ep2_af1" style="background-image: url('assets/stills/diwali_ep2/diwali_ep2_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep2_af1" data-bg="assets/stills/diwali_ep2/diwali_ep2_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5873,13 +5908,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep2_bf2">
-                                        <div class="bfaf-image-area" id="img_diwali_ep2_bf2" style="background-image: url('assets/stills/diwali_ep2/diwali_ep2_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep2_bf2" data-bg="assets/stills/diwali_ep2/diwali_ep2_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="diwali_ep2_af2">
-                                        <div class="bfaf-image-area" id="img_diwali_ep2_af2" style="background-image: url('assets/stills/diwali_ep2/diwali_ep2_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_diwali_ep2_af2" data-bg="assets/stills/diwali_ep2/diwali_ep2_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5896,20 +5931,20 @@
                             <p>Corporate Landmark & Financial Achievement Showcase</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1AcaZ00aKGxA1M42EWyQjYNPW9oJWIeIu=w800');" onclick="openDriveVideoModal('1AcaZ00aKGxA1M42EWyQjYNPW9oJWIeIu', 'Pine Labs IPO Milestone Video')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1AcaZ00aKGxA1M42EWyQjYNPW9oJWIeIu=w800" onclick="openDriveVideoModal('1AcaZ00aKGxA1M42EWyQjYNPW9oJWIeIu', 'Pine Labs IPO Milestone Video')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="ipo_mstone_bf1">
-                                        <div class="bfaf-image-area" id="img_ipo_mstone_bf1" style="background-image: url('assets/stills/ipo_mstone/ipo_mstone_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_ipo_mstone_bf1" data-bg="assets/stills/ipo_mstone/ipo_mstone_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="ipo_mstone_af1">
-                                        <div class="bfaf-image-area" id="img_ipo_mstone_af1" style="background-image: url('assets/stills/ipo_mstone/ipo_mstone_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_ipo_mstone_af1" data-bg="assets/stills/ipo_mstone/ipo_mstone_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5917,13 +5952,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="ipo_mstone_bf2">
-                                        <div class="bfaf-image-area" id="img_ipo_mstone_bf2" style="background-image: url('assets/stills/ipo_mstone/ipo_mstone_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_ipo_mstone_bf2" data-bg="assets/stills/ipo_mstone/ipo_mstone_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="ipo_mstone_af2">
-                                        <div class="bfaf-image-area" id="img_ipo_mstone_af2" style="background-image: url('assets/stills/ipo_mstone/ipo_mstone_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_ipo_mstone_af2" data-bg="assets/stills/ipo_mstone/ipo_mstone_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5940,20 +5975,20 @@
                             <p>Merchant Product Integration & Employee Rewards Showcase</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1ESsCZdX0hDDEFGpiNaWpmdODUtl91RCV=w800');" onclick="openDriveVideoModal('1ESsCZdX0hDDEFGpiNaWpmdODUtl91RCV', 'Amazon Gift Cards on Zepto + RNR Engagement')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1ESsCZdX0hDDEFGpiNaWpmdODUtl91RCV=w800" onclick="openDriveVideoModal('1ESsCZdX0hDDEFGpiNaWpmdODUtl91RCV', 'Amazon Gift Cards on Zepto + RNR Engagement')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="zepto_rnr_bf1">
-                                        <div class="bfaf-image-area" id="img_zepto_rnr_bf1" style="background-image: url('assets/stills/zepto_rnr/zepto_rnr_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_zepto_rnr_bf1" data-bg="assets/stills/zepto_rnr/zepto_rnr_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="zepto_rnr_af1">
-                                        <div class="bfaf-image-area" id="img_zepto_rnr_af1" style="background-image: url('assets/stills/zepto_rnr/zepto_rnr_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_zepto_rnr_af1" data-bg="assets/stills/zepto_rnr/zepto_rnr_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5961,13 +5996,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="zepto_rnr_bf2">
-                                        <div class="bfaf-image-area" id="img_zepto_rnr_bf2" style="background-image: url('assets/stills/zepto_rnr/zepto_rnr_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_zepto_rnr_bf2" data-bg="assets/stills/zepto_rnr/zepto_rnr_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="zepto_rnr_af2">
-                                        <div class="bfaf-image-area" id="img_zepto_rnr_af2" style="background-image: url('assets/stills/zepto_rnr/zepto_rnr_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_zepto_rnr_af2" data-bg="assets/stills/zepto_rnr/zepto_rnr_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -5984,20 +6019,20 @@
                             <p>HR Brand Story & Employee Onboarding Experience</p>
                         </div>
                         <div class="showcase-grid-layout">
-                            <div class="featured-video-card" style="background-image: url('https://lh3.googleusercontent.com/d/1hxmJAUfZiwSkwacfZsMzSKN6irIz0U0I=w800');" onclick="openDriveVideoModal('1hxmJAUfZiwSkwacfZsMzSKN6irIz0U0I', 'Candidate Engagement Journey Video')">
+                            <div class="featured-video-card" data-bg="https://lh3.googleusercontent.com/d/1hxmJAUfZiwSkwacfZsMzSKN6irIz0U0I=w800" onclick="openDriveVideoModal('1hxmJAUfZiwSkwacfZsMzSKN6irIz0U0I', 'Candidate Engagement Journey Video')">
                                 <span class="featured-watermark">pine labs</span>
                                 <div class="featured-play-button"><i class="fas fa-play"></i></div>
                             </div>
                             <div class="bfaf-rows-container">
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="candidate_bf1">
-                                        <div class="bfaf-image-area" id="img_candidate_bf1" style="background-image: url('assets/stills/candidate/candidate_bf1.webp');">
+                                        <div class="bfaf-image-area" id="img_candidate_bf1" data-bg="assets/stills/candidate/candidate_bf1.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="candidate_af1">
-                                        <div class="bfaf-image-area" id="img_candidate_af1" style="background-image: url('assets/stills/candidate/candidate_af1.webp');">
+                                        <div class="bfaf-image-area" id="img_candidate_af1" data-bg="assets/stills/candidate/candidate_af1.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -6005,13 +6040,13 @@
                                 </div>
                                 <div class="bfaf-row-pair">
                                     <div class="bfaf-card-box" data-slot-id="candidate_bf2">
-                                        <div class="bfaf-image-area" id="img_candidate_bf2" style="background-image: url('assets/stills/candidate/candidate_bf2.webp');">
+                                        <div class="bfaf-image-area" id="img_candidate_bf2" data-bg="assets/stills/candidate/candidate_bf2.webp">
                                             <span class="bfaf-label-badge badge-before-style">BEFORE</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-video raw-icon"></i> Raw Footage</div>
                                     </div>
                                     <div class="bfaf-card-box" data-slot-id="candidate_af2">
-                                        <div class="bfaf-image-area" id="img_candidate_af2" style="background-image: url('assets/stills/candidate/candidate_af2.webp');">
+                                        <div class="bfaf-image-area" id="img_candidate_af2" data-bg="assets/stills/candidate/candidate_af2.webp">
                                             <span class="bfaf-label-badge badge-after-style">AFTER</span>
                                         </div>
                                         <div class="bfaf-caption-footer"><i class="fas fa-check-square graded-icon" style="color:#10b981;"></i> Graded</div>
@@ -6030,21 +6065,21 @@
 
                         <div class="diwali-3card-grid">
                             <div class="diwali-nostalgia-card" onclick="openDriveVideoModal('1lA-YafVm1V_qK0LACNzSyp-5u-W8VaDV', 'Diwali Nostalgia — Connections')">
-                                <div class="diwali-card-thumb" style="background-image: url('https://lh3.googleusercontent.com/d/1lA-YafVm1V_qK0LACNzSyp-5u-W8VaDV=w800');">
+                                <div class="diwali-card-thumb" data-bg="https://lh3.googleusercontent.com/d/1lA-YafVm1V_qK0LACNzSyp-5u-W8VaDV=w800">
                                     <div class="diwali-play-btn"><i class="fas fa-play"></i></div>
                                 </div>
                                 <div class="diwali-card-label">CONNECTIONS</div>
                             </div>
 
                             <div class="diwali-nostalgia-card" onclick="openDriveVideoModal('10cLI_VNz2gjidpDq0gx2qhDWKZptCJDl', 'Diwali Nostalgia — Memories')">
-                                <div class="diwali-card-thumb" style="background-image: url('https://lh3.googleusercontent.com/d/10cLI_VNz2gjidpDq0gx2qhDWKZptCJDl=w800');">
+                                <div class="diwali-card-thumb" data-bg="https://lh3.googleusercontent.com/d/10cLI_VNz2gjidpDq0gx2qhDWKZptCJDl=w800">
                                     <div class="diwali-play-btn"><i class="fas fa-play"></i></div>
                                 </div>
                                 <div class="diwali-card-label">MEMORIES</div>
                             </div>
 
                             <div class="diwali-nostalgia-card" onclick="openDriveVideoModal('1Pp3ZQTAE76CW44NepoqDLUbpv6vqTYcj', 'Diwali Nostalgia — Kindness')">
-                                <div class="diwali-card-thumb" style="background-image: url('https://lh3.googleusercontent.com/d/1Pp3ZQTAE76CW44NepoqDLUbpv6vqTYcj=w800');">
+                                <div class="diwali-card-thumb" data-bg="https://lh3.googleusercontent.com/d/1Pp3ZQTAE76CW44NepoqDLUbpv6vqTYcj=w800">
                                     <div class="diwali-play-btn"><i class="fas fa-play"></i></div>
                                 </div>
                                 <div class="diwali-card-label">KINDNESS</div>
@@ -6061,7 +6096,7 @@
 
                         <div class="diwali-reels-grid">
                             <!-- Reel 1: Google Drive Vertical Reel -->
-                            <div onclick="openDriveVideoModal('1AiMEFfgYvx8LgkpqkFhEJefKMP3F9Sdw', 'Diwali Gifting Showcase Reel')" style="width:100%; max-width:280px; height:420px; background-image: url('https://lh3.googleusercontent.com/d/1AiMEFfgYvx8LgkpqkFhEJefKMP3F9Sdw=w800'); background-size:cover; background-position:center; border-radius:12px; border:2px solid #10b981; position:relative; cursor:pointer; box-shadow:0 0 20px rgba(16,185,129,0.25); overflow:hidden;">
+                            <div onclick="openDriveVideoModal('1AiMEFfgYvx8LgkpqkFhEJefKMP3F9Sdw', 'Diwali Gifting Showcase Reel')" data-bg="https://lh3.googleusercontent.com/d/1AiMEFfgYvx8LgkpqkFhEJefKMP3F9Sdw=w800" style="width:100%; max-width:280px; height:420px; background-size:cover; background-position:center; border-radius:12px; border:2px solid #10b981; position:relative; cursor:pointer; box-shadow:0 0 20px rgba(16,185,129,0.25); overflow:hidden;">
                                 <div style="position:absolute; top:12px; left:12px; background:rgba(0,0,0,0.8); border:1px solid #10b981; color:#34d399; font-family:var(--font-mono); font-size:0.68rem; padding:3px 8px; border-radius:4px;">
                                     <i class="fas fa-mobile-alt"></i> 9:16 VERTICAL REEL
                                 </div>
@@ -6076,27 +6111,27 @@
 
                             <!-- Reel 2: LinkedIn Embed 1 -->
                             <div style="width:100%; max-width:320px; display:flex; justify-content:center;">
-                                <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7408797378700296192?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
+                                <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7408797378700296192?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
                             </div>
 
                             <!-- Reel 3: LinkedIn Embed 2 -->
                             <div style="width:100%; max-width:320px; display:flex; justify-content:center;">
-                                <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7402669692756287488?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
+                                <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7402669692756287488?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
                             </div>
 
                             <!-- Reel 4: LinkedIn Embed 3 -->
                             <div style="width:100%; max-width:320px; display:flex; justify-content:center;">
-                                <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7400130978465259520?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
+                                <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7400130978465259520?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
                             </div>
 
                             <!-- Reel 5: LinkedIn Embed 4 -->
                             <div style="width:100%; max-width:320px; display:flex; justify-content:center;">
-                                <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7396788492359413760?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
+                                <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7396788492359413760?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
                             </div>
 
                             <!-- Reel 6: LinkedIn Embed 5 -->
                             <div style="width:100%; max-width:320px; display:flex; justify-content:center;">
-                                <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7389926743530328064?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
+                                <iframe loading="lazy" src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7389926743530328064?compact=1" height="420" width="100%" frameborder="0" allowfullscreen="" title="Embedded post" style="border-radius:12px; border:1px solid rgba(16,185,129,0.3); background:#0d1117; width:100%;"></iframe>
                             </div>
                         </div>
                     </div>
@@ -6724,7 +6759,7 @@
                 const drawerLinks = navMenu.querySelectorAll('a');
                 drawerLinks.forEach(link => {
                     link.addEventListener('click', () => {
-                        if (window.innerWidth <= 900) {
+                        if (window.innerWidth <= 1200) {
                             closeMobileDrawer();
                         }
                     });
@@ -6733,7 +6768,7 @@
 
             // Handle viewport resize: reset drawer state if switching back to desktop
             window.addEventListener('resize', () => {
-                if (window.innerWidth > 900 && navMenu && navMenu.classList.contains('mobile-open')) {
+                if (window.innerWidth > 1200 && navMenu && navMenu.classList.contains('mobile-open')) {
                     closeMobileDrawer();
                 }
             });
@@ -6790,9 +6825,11 @@
                     })
                     .catch(() => fetch('data/tools.json').then(r => r.json()))
                     .then(data => {
-                        if (data && data.success && data.tools && data.tools.length > 0) {
+                        // The API returns { tools: [...] }; the static JSON file is a plain list
+                        const tools = Array.isArray(data) ? data : (data && data.tools) || [];
+                        if (tools.length > 0) {
                             toolTrack.innerHTML = '';
-                            const list = [...data.tools, ...data.tools];
+                            const list = [...tools, ...tools];
                             list.forEach(tool => {
                                 const pill = document.createElement('a');
                                 pill.href = tool.url || '#';
@@ -7057,7 +7094,7 @@
                             ${cardToggleMarkup}
                         </div>
                         <div class="frame-thumbnail-wrapper" ${hasVideo ? `data-video-url="${item.videoUrl}"` : ''}>
-                            <img src="${item.thumbnail || 'assets/images/portfolio1.jpg.jpg'}" alt="${item.title}" onerror="this.src='assets/images/portfolio1.jpg.jpg'">
+                            <img loading="lazy" src="${item.thumbnail || 'assets/images/portfolio1.jpg.jpg'}" alt="${item.title}" onerror="this.src='assets/images/portfolio1.jpg.jpg'">
                             ${hasVideo ? `
                             <div class="card-video-preview-slot"></div>
                             <div class="card-preview-rec-badge" style="display:none;"><span class="rec-red-dot"></span> LIVE PREVIEW</div>
@@ -7184,7 +7221,9 @@
                     })
                     .catch(() => fetch('data/projects.json').then(r => r.json()))
                     .then(data => {
-                        const projects = Array.isArray(data) ? data : (data && data.projects ? data.projects : []);
+                        // Entries marked "hidden": true in projects.json stay off the site
+                        const projects = (Array.isArray(data) ? data : (data && data.projects ? data.projects : []))
+                            .filter(p => !p.hidden);
                         if (projects.length > 0) {
                             allProjectsData = projects;
                             renderProjects();
@@ -7984,6 +8023,28 @@
                 }).catch(() => {});
             } catch (e) {}
         }
+
+        // Load background photos only as they come near the screen
+        (function lazyLoadBackgrounds() {
+            const show = (el) => {
+                // Skip photos that already have a saved custom still
+                if (!el.style.backgroundImage) el.style.backgroundImage = `url('${el.dataset.bg}')`;
+                el.removeAttribute('data-bg');
+            };
+            const photos = document.querySelectorAll('[data-bg]');
+            if (!('IntersectionObserver' in window)) {
+                photos.forEach(show);
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    show(entry.target);
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: '600px 0px' });
+            photos.forEach(el => observer.observe(el));
+        })();
 
         function initDragAndDropForStills() {
             loadSavedBfAfStills();

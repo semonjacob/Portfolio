@@ -58,5 +58,23 @@
     "icon": "Ff",
     "color": "#e05600",
     "url": "https://firefly.adobe.com/"
+  },
+  {
+    "name": "Audition",
+    "icon": "Au",
+    "color": "#002c3a",
+    "url": "https://www.adobe.com/products/audition.html"
+  },
+  {
+    "name": "Lightroom",
+    "icon": "Lr",
+    "color": "#001e36",
+    "url": "https://www.adobe.com/products/photoshop-lightroom.html"
+  },
+  {
+    "name": "Figma",
+    "icon": "Fg",
+    "color": "#a855f7",
+    "url": "https://www.figma.com"
   }
 ]
