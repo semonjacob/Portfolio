@@ -1,0 +1,63 @@
+/* More work: copper from the Cellar card, near-black, cool grey ground, Archivo in wide and normal widths */
+:root {
+    --copper: #9c4a26; --peach: #ffb58f; --ground: #eceeed; --ink: #171311; --soft: #514a46;
+    --accent: var(--peach); --accent-hover: #ffc9ad; --on-accent: var(--ink); --focus: #9c4a26; --radius: 6px; --poster: #d3d6d4; --player: #171311;
+}
+body { background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.55 Archivo, sans-serif; }
+h1, h2 { font-stretch: 118%; font-weight: 700; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.06; }
+h3 { font-size: 1.125rem; font-weight: 650; line-height: 1.3; }
+.film p, .head p, .tasks-copy p { color: var(--soft); }
+.head { margin-bottom: 28px; }
+.head p, .tasks-copy p { margin-top: 10px; }
+
+.hero { background: var(--copper); color: #fff; --focus: #fff; }
+.hero-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px; padding-block: clamp(28px, 7vh, 80px) 44px; }
+h1 { font-size: clamp(3rem, 9.5vw, 6rem); line-height: .94; }
+.hero-head p { max-width: 30ch; font-size: 1.2rem; line-height: 1.45; color: #ffe3d3; }
+
+.podcast { margin-top: -1px; background: linear-gradient(var(--copper) 46%, var(--ground) 0); }
+.podcast-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: end; }
+
+.cuts { padding-block: 104px 88px; }
+.cuts .film { width: 232px; }
+
+.cellar { background: var(--ink); color: #fff; padding-block: 104px; --focus: var(--peach); }
+.cellar-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.cellar p { margin: 14px 0 32px; max-width: 52ch; color: #dccfc8; }
+.card { width: 100%; height: auto; }
+.coupon { width: min(400px, 100%); height: auto; margin-top: 48px; }
+.grade { --x: 50%; position: relative; overflow: hidden; aspect-ratio: 800 / 592; background: #2a2320; touch-action: pan-y; }
+.grade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.grade-before { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.grade input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.grade:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+.grade-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: #fff; color: var(--ink); }
+.grade-line svg { position: absolute; top: 50%; left: 50%; translate: -50% -50%; max-width: none; width: 56px; height: 56px; padding: 15px; border-radius: 50%; background: #fff; }
+.grade-tag { position: absolute; bottom: 16px; padding: 5px 14px; background: var(--ink); color: #fff; font-size: .9rem; font-weight: 600; }
+.is-before { left: 16px; } .is-after { right: 16px; background: #fff; color: var(--ink); }
+.strips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.grade-pick { min-height: 46px; padding: 0 20px; border: 1px solid #7d6a60; border-radius: 6px; background: none; color: #fff; font-weight: 600; transition: background .25s; }
+.grade-pick:hover { background: #2f2622; }
+.grade-pick[aria-pressed="true"] { border-color: var(--peach); background: var(--peach); color: var(--ink); }
+
+.logos { padding-block: 104px 96px; }
+.logos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+
+.tasks { padding-bottom: 112px; }
+.tasks-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 4fr); gap: 24px; align-items: end; }
+.tasks-copy { align-self: start; }
+
+.next { background: #013939; color: #d0f255; font-size: clamp(1.8rem, 5vw, 3.6rem); font-weight: 700; font-stretch: 118%; letter-spacing: -.03em; line-height: 1.1; --focus: #d0f255; }
+.next:focus-visible { outline-offset: -8px; }
+.foot { color: var(--soft); }
+
+@media (max-width: 900px) {
+    .podcast { background: linear-gradient(var(--copper) 160px, var(--ground) 0); }
+    .podcast-grid, .cellar-grid, .logos-grid { grid-template-columns: minmax(0, 1fr); }
+    .cuts, .cellar, .logos { padding-block: 72px; }
+    .cuts .film { width: 184px; }
+    .tasks { padding-bottom: 72px; }
+    .tasks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; align-items: start; }
+    .tasks-copy { grid-column: 1 / -1; }
+}

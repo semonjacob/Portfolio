@@ -10,8 +10,13 @@
     const play = $('#play');
     const screen = $('#screen');
     const frames = [...screen.querySelectorAll('img')];
-    const LOOP_MS = 30000;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // No moving pictures for people who asked for less motion or are saving data
+    const still = calm || Boolean(navigator.connection?.saveData);
+    const film = $('#film');
+    const hasFilms = !still && frames.some((f) => f.dataset.clip);
+    // Films need a little longer on screen than photos
+    const LOOP_MS = hasFilms ? 45000 : 30000;
     let at = 0;
     let shown = 0;
     let playing = !calm;
@@ -24,28 +29,42 @@
         }
     };
 
+    // The photo stays underneath until its film is really playing
+    const cueFilm = (shot) => {
+        film.classList.remove('on');
+        film.pause();
+        if (still || !shot.dataset.clip) return;
+        film.src = shot.dataset.clip;
+        film.play().catch(() => {});
+    };
+    film.addEventListener('playing', () => film.classList.add('on'));
+
     const seek = (x) => {
         at = x;
         tracks.style.setProperty('--t', x + '%');
         const next = frames.findLastIndex((f) => Number(f.dataset.start) <= x + 0.01);
         load(frames[(next + 1) % frames.length]);
         if (next === shown) return;
-        const film = frames[next];
-        load(film);
+        const shot = frames[next];
+        load(shot);
         frames[shown].classList.remove('on');
-        film.classList.add('on');
+        shot.classList.add('on');
         shown = next;
-        $('#nowName').textContent = film.dataset.name;
-        $('#nowClient').textContent = film.dataset.client;
-        $('#nowLink').href = film.dataset.link;
-        screen.href = film.dataset.link;
-        scrub.setAttribute('aria-valuetext', film.dataset.name);
+        $('#nowName').textContent = shot.dataset.name;
+        $('#nowClient').textContent = shot.dataset.client;
+        $('#nowLink').href = shot.dataset.link;
+        screen.href = shot.dataset.link;
+        scrub.setAttribute('aria-valuetext', shot.dataset.name);
+        cueFilm(shot);
     };
 
     const setPlaying = (on) => {
         playing = on;
         edit.classList.toggle('is-paused', !on);
         play.setAttribute('aria-label', on ? 'Pause' : 'Play');
+        if (!film.classList.contains('on')) return;
+        if (on) film.play().catch(() => {});
+        else film.pause();
     };
 
     play.hidden = false;
@@ -56,7 +75,12 @@
         setPlaying(false);
         seek(Number(scrub.value));
     });
-    new IntersectionObserver((entries) => { onScreen = entries.at(-1).isIntersecting; }).observe(edit);
+    new IntersectionObserver((entries) => {
+        onScreen = entries.at(-1).isIntersecting;
+        if (!film.classList.contains('on')) return;
+        if (onScreen && playing) film.play().catch(() => {});
+        else film.pause();
+    }).observe(edit);
 
     let last = performance.now();
     const run = (now) => {
@@ -69,6 +93,62 @@
         requestAnimationFrame(run);
     };
     requestAnimationFrame(run);
+
+    // ----- Clips on the project cards and in the skills list -----
+    const start = (video) => {
+        if (still) return;
+        if (video.dataset.src) {
+            video.src = video.dataset.src;
+            delete video.dataset.src;
+        }
+        video.play().catch(() => {});
+    };
+    const canHover = matchMedia('(hover: hover)').matches;
+
+    // Mouse or keyboard: the card under it plays. Touch: the card in the middle of the screen plays
+    document.querySelectorAll('.brand').forEach((card) => {
+        const video = card.querySelector('video');
+        const stop = () => {
+            video.classList.remove('on');
+            video.pause();
+        };
+        video.addEventListener('playing', () => video.classList.add('on'));
+        card.addEventListener('focus', () => start(video));
+        card.addEventListener('blur', stop);
+        if (canHover) {
+            card.addEventListener('pointerenter', () => {
+                if (!video.classList.contains('on')) video.currentTime = 0;
+                start(video);
+            });
+            card.addEventListener('pointerleave', stop);
+        } else {
+            new IntersectionObserver((entries) => {
+                if (entries.at(-1).isIntersecting) start(video);
+                else stop();
+            }, { rootMargin: '-35% 0px -35% 0px' }).observe(video);
+        }
+    });
+
+    // Each skill picture does its skill once in view, and again under the pointer
+    if (!calm) {
+        const show = (row) => {
+            row.classList.remove('run');
+            row.getBoundingClientRect();
+            row.classList.add('run');
+            const video = row.querySelector('video');
+            if (video) {
+                video.currentTime = 0;
+                start(video);
+            }
+        };
+        const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (entry.isIntersecting) show(entry.target);
+        }), { threshold: 1, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.skills dl > div').forEach((row) => {
+            seen.observe(row);
+            if (canHover) row.addEventListener('pointerenter', () => show(row));
+        });
+    }
 
     // Icons jump in one after another, like apps opening
     const launch = (icons) => icons.forEach((icon, i) => icon.animate([

@@ -23,7 +23,7 @@
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&family=Poppins:wght@400;500;600&family=Anek+Tamil:wdth,wght@80,400..800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&family=Poppins:wght@400;500;600&family=Anek+Tamil:wdth,wght@80,400..800&family=Archivo:wdth,wght@118,400..700&display=swap">
     <link rel="stylesheet" href="assets/home/home.css">
 </head>
 <body id="home">
@@ -62,6 +62,7 @@
                     <img data-src="assets/brands/jesus-redeems/dont-escape.webp" alt="Still from Don’t Escape" width="1280" height="720" data-start="70.435" data-name="Don’t Escape" data-client="Jesus Redeems" data-link="jesus-redeems/">
                     <img data-src="assets/stills/candidate/candidate_af3.webp" alt="Still from Candidate journey" width="1200" height="675" data-start="80.000" data-name="Candidate journey" data-client="Pine Labs" data-link="pine-labs/">
                     <img data-src="assets/brands/jesus-redeems/episode-6.webp" alt="Still from Church History 6" width="1280" height="720" data-start="89.565" data-name="Church History 6" data-client="Jesus Redeems" data-link="jesus-redeems/">
+                    <video id="film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                 </a>
                 <div class="monitor-bar">
                     <button type="button" id="play" aria-label="Pause" hidden>
@@ -100,14 +101,17 @@
             <div class="brands">
                 <a class="brand brand-pine" href="pine-labs/" data-fill="#013939">
                     <span class="brand-text"><strong>Pine Labs</strong><span>Event films, people stories, motion graphics</span><span class="brand-go">Open <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></span>
-                    <img src="assets/stills/cp_noida/cp_noida_af2.webp" alt="" width="1200" height="675" loading="lazy">
+                    <span class="brand-media"><img src="assets/stills/cp_noida/cp_noida_af2.webp" alt="" width="1200" height="675" loading="lazy"><video data-src="assets/home/card-pine.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
                 </a>
                 <a class="brand brand-jesus" href="jesus-redeems/" data-fill="#1a1260">
                     <span class="brand-text"><strong>Jesus Redeems</strong><span>Church history, worship, news shorts</span><span class="brand-go">Open <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></span>
-                    <img src="assets/brands/jesus-redeems/episode-1.webp" alt="" width="1280" height="720" loading="lazy">
+                    <span class="brand-media"><img src="assets/brands/jesus-redeems/episode-1.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/home/card-jesus.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
+                </a>
+                <a class="brand brand-more" href="more-work/" data-fill="#9c4a26">
+                    <span class="brand-text"><strong>More work</strong><span>Podcast reels, food retouching, logo animation</span><span class="brand-go">Open <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></span>
+                    <span class="brand-media"><img src="assets/brands/more-work/podcast-full.webp" alt="" width="1280" height="720" loading="lazy"><video data-src="assets/home/card-more.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></span>
                 </a>
             </div>
-            <p class="more">Freelance reels, AI art and retouching: <a href="#contact">ask for samples</a></p>
         </section>
 
         <section class="experience" id="experience">
@@ -149,14 +153,14 @@
         <section class="skills" id="skills">
             <h2 id="about">What I do</h2>
             <dl>
-                <div><dt>Edit</dt><dd>Premiere Pro, DaVinci Resolve, multi-camera cuts</dd></div>
-                <div><dt>Motion</dt><dd>After Effects, motion graphics, AI-assisted 2D animation</dd></div>
-                <div><dt>Colour</dt><dd>DaVinci Resolve grading and LUTs</dd></div>
-                <div><dt>Camera</dt><dd>Product and model shoots, 4K, lighting, events</dd></div>
-                <div><dt>Sound</dt><dd>Sound design, noise cleanup, voiceover, foley</dd></div>
-                <div><dt>AI</dt><dd>Images, video, compositing, Claude-assisted animation</dd></div>
-                <div><dt>Design</dt><dd>Photoshop, Illustrator, posters, branding</dd></div>
-                <div><dt>Direction</dt><dd>Storytelling, visual direction, organised project files</dd></div>
+                <div class='do-edit'><dt>Edit</dt><dd>Premiere Pro, DaVinci Resolve, multi-camera cuts</dd><dd class='demo' aria-hidden='true'><img class=half-a src="assets/home/skill-edit.webp" alt="" loading="lazy"><img class=half-b src="assets/home/skill-edit.webp" alt="" loading="lazy"><i class="cut"></i></dd></div>
+                <div class='do-motion'><dt>Motion</dt><dd>After Effects, motion graphics, AI-assisted 2D animation</dd><dd class='demo' aria-hidden='true'><img src="assets/home/skill-motion.webp" alt="" loading="lazy"><video data-src="assets/home/skill-motion.mp4" muted playsinline preload="none" tabindex="-1"></video></dd></div>
+                <div class='do-colour'><dt>Colour</dt><dd>DaVinci Resolve grading and LUTs</dd><dd class='demo' aria-hidden='true'><img src="assets/home/skill-colour-af.webp" alt="" loading="lazy"><img class=raw src="assets/home/skill-colour-bf.webp" alt="" loading="lazy"><i class="cut"></i></dd></div>
+                <div class='do-camera'><dt>Camera</dt><dd>Product and model shoots, 4K, lighting, events</dd><dd class='demo' aria-hidden='true'><img src="assets/home/skill-camera.webp" alt="" loading="lazy"><i class="frame"></i></dd></div>
+                <div class='do-sound'><dt>Sound</dt><dd>Sound design, noise cleanup, voiceover, foley</dd><dd class='demo' aria-hidden='true'><i style="--h:22%;--d:0ms"></i><i style="--h:48%;--d:45ms"></i><i style="--h:34%;--d:90ms"></i><i style="--h:72%;--d:135ms"></i><i style="--h:90%;--d:180ms"></i><i style="--h:56%;--d:225ms"></i><i style="--h:30%;--d:270ms"></i><i style="--h:64%;--d:315ms"></i><i style="--h:96%;--d:360ms"></i><i style="--h:70%;--d:405ms"></i><i style="--h:42%;--d:450ms"></i><i style="--h:80%;--d:495ms"></i><i style="--h:52%;--d:540ms"></i><i style="--h:26%;--d:585ms"></i><i style="--h:60%;--d:630ms"></i><i style="--h:38%;--d:675ms"></i></dd></div>
+                <div class='do-ai'><dt>AI</dt><dd>Images, video, compositing, Claude-assisted animation</dd><dd class='demo' aria-hidden='true'><img src="assets/home/skill-ai-af.webp" alt="" loading="lazy"><img class=raw src="assets/home/skill-ai-bf.webp" alt="" loading="lazy"></dd></div>
+                <div class='do-design'><dt>Design</dt><dd>Photoshop, Illustrator, posters, branding</dd><dd class='demo' aria-hidden='true'><img class=part-a src="assets/home/skill-design.webp" alt="" loading="lazy"><img class=part-b src="assets/home/skill-design.webp" alt="" loading="lazy"><img class=part-c src="assets/home/skill-design.webp" alt="" loading="lazy"></dd></div>
+                <div class='do-direction'><dt>Direction</dt><dd>Storytelling, visual direction, organised project files</dd><dd class='demo' aria-hidden='true'><img src="assets/home/skill-direction-1.webp" alt="" loading="lazy"><img src="assets/home/skill-direction-2.webp" alt="" loading="lazy"><img src="assets/home/skill-direction-3.webp" alt="" loading="lazy"></dd></div>
             </dl>
             <div class="dock" id="dock">
                 <ul aria-label="Apps I use">

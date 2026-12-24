@@ -77,7 +77,7 @@
             const btn = e.target.closest('.grade-pick');
             if (!btn) return;
             const shot = btn.dataset.still;
-            const base = '../assets/stills/' + shot;
+            const base = '../assets/' + (strips.dataset.folder || 'stills/') + shot;
             picked = shot;
             $$('.grade-pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.still === shot)));
             before.src = base.replace('*', 'bf');
@@ -92,7 +92,7 @@
         });
 
         // Running film strips. They hold under the pointer, on keyboard focus and while swiping
-        if (!calm) {
+        if (!calm && !strips.dataset.static) {
             const FRAME = 240;
             const SPEED = 38;
             const toggle = $('.strips-toggle');
