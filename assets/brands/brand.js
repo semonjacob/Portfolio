@@ -4,6 +4,18 @@
     const $ = (s, r = document) => r.querySelector(s);
     const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+    // ----- Visitor counter (GoatCounter, no cookies) -----
+    // Put the site code here, for example 'semon' for semon.goatcounter.com. Empty means off
+    const COUNTER = '';
+    if (COUNTER && location.hostname === 'semonjacob.github.io') {
+        const counter = document.createElement('script');
+        counter.async = true;
+        counter.src = 'https://gc.zgo.at/count.js';
+        counter.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`;
+        document.head.append(counter);
+    }
+    const countFilm = (title) => window.goatcounter?.count?.({ path: `film: ${title}`, title, event: true });
+
     // ----- Video player -----
     // Links carry data-video="yt:ID" or "gd:ID"; without JavaScript they open the original video
     const player = $('#player');
@@ -33,6 +45,7 @@
             source.href = link.href;
             player.classList.toggle('is-tall', 'tall' in link.dataset);
             player.showModal();
+            countFilm(link.dataset.title);
         });
         player.addEventListener('close', () => slot.replaceChildren());
         player.addEventListener('click', (e) => {

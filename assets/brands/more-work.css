@@ -47,6 +47,7 @@ h1 { font-size: clamp(3rem, 9.5vw, 6rem); line-height: .94; }
 .tasks { padding-bottom: 112px; }
 .tasks-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr) minmax(0, 4fr); gap: 24px; align-items: end; }
 .tasks-copy { align-self: start; }
+.tasks-grid .film { grid-column: 2; } .tasks-grid .film:nth-child(odd) { grid-column: 3; }
 
 .next { background: #013939; color: #d0f255; font-size: clamp(1.8rem, 5vw, 3.6rem); font-weight: 700; font-stretch: 118%; letter-spacing: -.03em; line-height: 1.1; --focus: #d0f255; }
 .next:focus-visible { outline-offset: -8px; }
@@ -60,4 +61,5 @@ h1 { font-size: clamp(3rem, 9.5vw, 6rem); line-height: .94; }
     .tasks { padding-bottom: 72px; }
     .tasks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; align-items: start; }
     .tasks-copy { grid-column: 1 / -1; }
+    .tasks-grid .film:nth-child(n) { grid-column: auto; }
 }
