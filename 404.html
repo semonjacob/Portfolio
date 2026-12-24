@@ -2,1003 +2,250 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404: Reel Lost | Semon Jacob Portfolio</title>
-    <meta name="description" content="Frame 404: The film reel has unspooled or the take was cut from the timeline. Return to Semon Jacob's multimedia portfolio.">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="404: Reel Lost | Semon Jacob Portfolio">
-    <meta property="og:description" content="Frame 404: Tape unthreaded or scene cut from the master reel.">
-    <meta property="og:type" content="website">
-
-    <!-- Tab icon -->
-    <link rel="icon" href="https://semonjacob.github.io/Portfolio/assets/images/favicon.svg" type="image/svg+xml">
-
-    <!-- Fonts -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Semon Jacob</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#ff5a2e">
+    <!-- GitHub shows this page at any wrong address, so every path starts with /Portfolio/ -->
+    <link rel="icon" href="/Portfolio/assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
-    <!-- Early theme init to prevent flash of wrong theme -->
-    <script>
-        (function() {
-            try {
-                var savedTheme = localStorage.getItem('portfolio_theme');
-                if (savedTheme === 'light') {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                }
-            } catch (e) {}
-        })();
-    </script>
-
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Instrument+Sans:wght@400..700&display=swap">
+    <link rel="stylesheet" href="/Portfolio/assets/home/home.css">
     <style>
-        /* ===== THEME VARIABLES (Consistent with Portfolio) ===== */
-        :root {
-            --bg-dark: #0a0b10;
-            --bg-card: #13141d;
-            --bg-elevated: #1a1c29;
-            --accent-pink: #ff2e7e;
-            --accent-cyan: #22d3d3;
-            --accent-amber: #ffb100;
-            --accent-red: #ff334b;
-            --text-main: #f4f2ec;
-            --text-muted: #8b8896;
-            --text-dim: #5a5768;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --font-heading: 'Space Grotesk', sans-serif;
-            --font-body: 'Inter', sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
+        html, body { background: var(--head); }
+        body { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 100svh; }
+        main { display: grid; grid-template-rows: minmax(300px, 1fr) auto; }
 
-        /* High-Contrast Light Mode Studio Theme Variables */
-        html[data-theme="light"],
-        body.theme-light {
-            --bg-dark: #f8fafc;
-            --bg-card: #ffffff;
-            --bg-elevated: #f1f5f9;
-            --accent-pink: #d91b65;
-            --accent-cyan: #0284c7;
-            --accent-amber: #b45309;
-            --accent-red: #dc2626;
-            --text-main: #090d16;
-            --text-muted: #334155;
-            --text-dim: #64748b;
-            --border-color: #cbd5e1;
-        }
+        /* 4, Semon, 4: he stands in for the zero */
+        .stage { --four: min(43vw, 74svh); position: relative; display: flex; align-items: center; justify-content: space-between; overflow: hidden; padding-inline: var(--pad); }
+        .four { color: var(--maroon); font: 900 var(--four)/.72 Anybody, sans-serif; font-stretch: 100%; letter-spacing: -.04em; animation: drop .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+        .four + .four { animation-delay: .12s; }
+        .stage img { position: absolute; left: 50%; bottom: -2%; height: 100%; width: auto; max-width: none; translate: -51.5% 0; animation: rise .9s .2s cubic-bezier(.16, 1, .3, 1) backwards; }
+        @keyframes drop { from { transform: translateY(-120%); } }
+        @keyframes rise { from { transform: translateY(100%); } }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        .lost { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px var(--pad) 36px; background: var(--ink); color: #fff; --focus: var(--head); }
+        .lost h1 { font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+        .lost p { margin-top: 12px; font-size: 1.125rem; }
+        .lost-links { display: flex; flex-wrap: wrap; gap: 12px; }
+        .lost .btn { border-color: #fff; background: #fff; color: var(--ink); }
+        .lost .btn:hover { border-color: var(--head); background: var(--head); }
+        .lost .btn[hidden] { display: none; }
+        .lost .btn.plain { background: none; color: #fff; }
+        .lost .btn.plain:hover { border-color: #fff; background: #fff; color: var(--ink); }
 
-        html, body {
-            width: 100%;
-            min-height: 100vh;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: var(--font-body);
-            overflow-x: hidden;
-            position: relative;
-        }
+        /* The game: the missing page has legs */
+        .stage { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+        .stage.hop img { animation: hop .4s cubic-bezier(.2, .8, .3, 1); }
+        @keyframes hop { 40% { transform: translateY(-3.5%); } }
+        .page { position: absolute; left: 0; top: 0; width: 112px; padding: 12px; border: 0; background: none; cursor: grab; touch-action: manipulation; -webkit-tap-highlight-color: transparent; --focus: var(--ink); }
+        .page[hidden] { display: none; }
+        .page svg { width: 100%; height: auto; overflow: visible; }
+        .page .legs path { transform-origin: 44px 92px; animation: run .26s linear infinite alternate; }
+        .page .legs path + path { animation-direction: alternate-reverse; }
+        @keyframes run { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+        .page.caught svg { animation: squash .45s cubic-bezier(.2, .8, .3, 1); }
+        .page.caught .legs path, .page.won .legs path { animation-play-state: paused; }
+        @keyframes squash { 30% { transform: scale(1.35, .6); } 60% { transform: scale(.88, 1.18); } }
+        .page.won { cursor: default; }
+        .page.won .awake, .page .asleep { display: none; }
+        .page.won .asleep { display: block; }
 
-        /* Focus States */
-        a:focus-visible, button:focus-visible {
-            outline: 2px solid var(--accent-cyan);
-            outline-offset: 4px;
-        }
+        .hands { display: flex; gap: 6px; margin-top: 18px; }
+        .hands[hidden] { display: none; }
+        .hands i { width: 22px; height: 10px; border-radius: 3px; background: #5d4b50; transition: background .2s; }
+        .hands i.got { background: var(--head); }
+        .lost p { min-height: 1.5em; }
 
-        /* ===== BACKGROUND PROJECTOR & GRAIN ===== */
-        .stage-backdrop {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            background: 
-                radial-gradient(circle at 50% 30%, rgba(34, 211, 211, 0.08) 0%, transparent 60%),
-                radial-gradient(circle at 50% 65%, rgba(255, 46, 126, 0.05) 0%, transparent 65%),
-                #0a0b10;
+        @media (max-aspect-ratio: 1/1) {
+            .stage { --four: min(56vw, 50svh); align-items: flex-start; padding-top: 12px; }
+            .stage img { height: min(90%, 112vw); }
         }
-
-        /* Projector light beam from top center */
-        .projector-beam {
-            position: absolute;
-            top: -120px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 800px;
-            height: 900px;
-            background: conic-gradient(
-                from 160deg at 50% 0%, 
-                transparent 0deg, 
-                rgba(255, 255, 255, 0.05) 15deg, 
-                rgba(34, 211, 211, 0.08) 20deg, 
-                rgba(255, 255, 255, 0.05) 25deg, 
-                transparent 40deg
-            );
-            filter: blur(28px);
-            opacity: 0.75;
-            animation: beamFlicker 6s infinite ease-in-out;
-            pointer-events: none;
-        }
-
-        @keyframes beamFlicker {
-            0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
-            30% { opacity: 0.85; transform: translateX(-49.5%) scale(1.02); }
-            32% { opacity: 0.55; }
-            34% { opacity: 0.8; }
-            70% { opacity: 0.7; transform: translateX(-50.5%) scale(0.98); }
-            85% { opacity: 0.9; }
-        }
-
-        /* Scanlines & film dust */
-        .scanlines {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.35) 50%);
-            background-size: 100% 4px;
-            pointer-events: none;
-            z-index: 1;
-            opacity: 0.45;
-        }
-
-        /* ===== CELLULOID FILM STRIP TRACKS (TOP & BOTTOM) ===== */
-        .film-track {
-            position: fixed;
-            left: 0;
-            right: 0;
-            height: 44px;
-            background: #050608;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            z-index: 20;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-            user-select: none;
-        }
-
-        .film-track.top-track {
-            top: 0;
-        }
-
-        .film-track.bottom-track {
-            bottom: 0;
-        }
-
-        .sprocket-ribbon {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            white-space: nowrap;
-            animation: filmDrift 30s linear infinite;
-        }
-
-        .sprocket-cell {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .sprocket-hole {
-            width: 14px;
-            height: 22px;
-            background: #15161f;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 3px;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
-        }
-
-        .film-edge-code {
-            font-family: var(--font-mono);
-            font-size: 0.65rem;
-            color: #d84534;
-            letter-spacing: 0.15em;
-            font-weight: 700;
-        }
-
-        @keyframes filmDrift {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* ===== MAIN CONTAINER ===== */
-        .error-stage {
-            position: relative;
-            z-index: 10;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 70px 24px 60px;
-            text-align: center;
-        }
-
-        /* ===== CLAPPER / SLATE META HEADER ===== */
-        .slate-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 8px 18px;
-            border-radius: 6px;
-            margin-bottom: 24px;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            letter-spacing: 0.05em;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-        }
-
-        .slate-badge .tag {
-            color: var(--accent-pink);
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .slate-badge .live-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent-red);
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 10px var(--accent-red);
-            animation: pulseDot 1.4s infinite ease-in-out;
-        }
-
-        @keyframes pulseDot {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.85); }
-        }
-
-        .slate-divider {
-            color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* ===== CENTER ANIMATION: FILM REEL LOST ===== */
-        .film-reel-stage {
-            position: relative;
-            width: 320px;
-            height: 280px;
-            margin: 0 auto 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* The Animated Film Reel Assembly */
-        .film-reel-svg {
-            width: 240px;
-            height: 240px;
-            filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.7))
-                    drop-shadow(0 0 25px rgba(34, 211, 211, 0.15));
-            overflow: visible;
-        }
-
-        /* Reel Rotation */
-        .reel-wheel {
-            transform-origin: 120px 120px;
-            animation: reelSpin 14s linear infinite;
-        }
-
-        @keyframes reelSpin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Snapped film strip waving / fluttering */
-        .snapped-film-strip {
-            position: absolute;
-            top: 75px;
-            right: -25px;
-            width: 140px;
-            height: 130px;
-            pointer-events: none;
-            animation: stripFlutter 3.2s ease-in-out infinite;
-            transform-origin: 10px 45px;
-        }
-
-        @keyframes stripFlutter {
-            0%, 100% { transform: rotate(0deg) skewX(0deg); }
-            25% { transform: rotate(-5deg) translateY(-4px) skewX(-2deg); }
-            60% { transform: rotate(6deg) translateY(3px) skewX(3deg); }
-            80% { transform: rotate(-2deg) translateY(-2px); }
-        }
-
-        /* Unspooled curled ribbon falling away */
-        .lost-celluloid-tail {
-            position: absolute;
-            bottom: -15px;
-            left: 20px;
-            width: 280px;
-            height: 90px;
-            pointer-events: none;
-            animation: tailDrift 4.5s ease-in-out infinite alternate;
-        }
-
-        @keyframes tailDrift {
-            0% { transform: translateY(0) scaleY(1); }
-            100% { transform: translateY(6px) scaleY(1.05); }
-        }
-
-        /* Audio Track Indicator */
-        .audio-track-strip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 6px 14px;
-            border-radius: 4px;
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-        }
-
-        .waveform-graphic {
-            display: inline-flex;
-            align-items: center;
-            gap: 2px;
-            height: 16px;
-        }
-
-        .wave-bar {
-            width: 2px;
-            background: var(--accent-cyan);
-            border-radius: 1px;
-            animation: waveBounce 1.2s ease-in-out infinite alternate;
-        }
-        .wave-bar:nth-child(1) { height: 6px; animation-delay: 0.1s; }
-        .wave-bar:nth-child(2) { height: 12px; animation-delay: 0.3s; }
-        .wave-bar:nth-child(3) { height: 15px; animation-delay: 0.2s; }
-        .wave-bar:nth-child(4) { height: 8px; animation-delay: 0.4s; }
-        .wave-bar:nth-child(5) { height: 14px; animation-delay: 0.15s; }
-        .wave-bar.cut-flat {
-            width: 24px;
-            height: 2px;
-            background: var(--accent-red);
-            animation: none;
-            margin-left: 2px;
-        }
-
-        @keyframes waveBounce {
-            0% { transform: scaleY(0.4); opacity: 0.5; }
-            100% { transform: scaleY(1.1); opacity: 1; }
-        }
-
-        /* ===== ERROR NUMBER & HEADINGS ===== */
-        .error-code-wrapper {
-            position: relative;
-            margin-bottom: 8px;
-        }
-
-        .error-code {
-            font-family: var(--font-heading);
-            font-size: clamp(4.5rem, 11vw, 7.5rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.04em;
-            background: linear-gradient(180deg, #ffffff 20%, #7d8096 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 40px rgba(34, 211, 211, 0.25);
-            display: inline-block;
-            position: relative;
-        }
-
-        .error-code-ghost {
-            position: absolute;
-            left: 2px;
-            top: 2px;
-            font-family: var(--font-heading);
-            font-size: clamp(4.5rem, 11vw, 7.5rem);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.04em;
-            color: var(--accent-pink);
-            opacity: 0.35;
-            z-index: -1;
-            filter: blur(2px);
-        }
-
-        .error-title {
-            font-family: var(--font-heading);
-            font-size: clamp(1.4rem, 3.2vw, 2.2rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--text-main);
-            margin-bottom: 12px;
-        }
-
-        .error-title span {
-            color: var(--accent-pink);
-        }
-
-        .error-desc {
-            max-width: 580px;
-            font-size: 1rem;
-            line-height: 1.65;
-            color: var(--text-muted);
-            margin: 0 auto 32px;
-        }
-
-        /* ===== ACTION BUTTONS & NAV ===== */
-        .actions-group {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            margin-bottom: 36px;
-        }
-
-        .btn-action {
-            font-family: var(--font-mono);
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-decoration: none;
-            padding: 14px 26px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            letter-spacing: 0.05em;
-            border: 1px solid transparent;
-        }
-
-        .btn-primary {
-            background: var(--accent-pink);
-            color: #ffffff;
-            box-shadow: 0 0 24px rgba(255, 46, 126, 0.4);
-        }
-
-        .btn-primary:hover {
-            background: #e0246c;
-            transform: translateY(-2px);
-            box-shadow: 0 0 35px rgba(255, 46, 126, 0.6);
-            color: #ffffff;
-        }
-
-        .btn-secondary {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border-color: var(--border-color);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--accent-cyan);
-            color: var(--accent-cyan);
-            background: var(--bg-elevated);
-            transform: translateY(-2px);
-        }
-
-        .btn-icon-pulse {
-            animation: clapperWiggle 2s infinite ease-in-out;
-        }
-
-        @keyframes clapperWiggle {
-            0%, 80%, 100% { transform: rotate(0deg); }
-            85% { transform: rotate(-15deg); }
-            90% { transform: rotate(10deg); }
-            95% { transform: rotate(-5deg); }
-        }
-
-        /* ===== QUICK CUT SHORTCUTS ===== */
-        .timeline-jumps {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            max-width: 680px;
-            margin: 0 auto 24px;
-            padding: 12px 20px;
-            background: rgba(19, 20, 29, 0.6);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            backdrop-filter: blur(8px);
-        }
-
-        .jump-label {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-right: 4px;
-        }
-
-        .jump-link {
-            font-family: var(--font-mono);
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid transparent;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .jump-link:hover {
-            color: var(--accent-cyan);
-            background: rgba(34, 211, 211, 0.08);
-            border-color: rgba(34, 211, 211, 0.25);
-        }
-
-        .jump-link .timecode {
-            color: var(--accent-amber);
-            font-size: 0.7rem;
-        }
-
-        /* ===== FOOTER METADATA / SOUND TOGGLE ===== */
-        .stage-footer {
-            margin-top: 10px;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .audio-toggle-btn {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 0.7rem;
-            padding: 4px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .audio-toggle-btn:hover {
-            color: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-        }
-
-        .audio-toggle-btn.active {
-            color: var(--accent-pink);
-            border-color: var(--accent-pink);
-            background: rgba(255, 46, 126, 0.1);
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            .film-reel-stage {
-                width: 260px;
-                height: 230px;
-            }
-            .film-reel-svg {
-                width: 190px;
-                height: 190px;
-            }
-            .actions-group {
-                flex-direction: column;
-                width: 100%;
-            }
-            .btn-action {
-                width: 100%;
-                justify-content: center;
-            }
-            .timeline-jumps {
-                flex-direction: column;
-                gap: 8px;
-            }
-            .projector-beam {
-                width: 100vw;
-            }
-        }
-
-        /* Reduced Motion */
-        @media (prefers-reduced-motion: reduce) {
-            .reel-wheel, .sprocket-ribbon, .snapped-film-strip, .lost-celluloid-tail, .projector-beam, .wave-bar {
-                animation: none !important;
-            }
+        @media (max-width: 700px) {
+            .page { width: 92px; }
+            .lost { padding-block: 24px 28px; gap: 18px; }
+            .lost p { min-height: 3em; }
+            .lost-links { width: 100%; }
+            .lost .btn { flex: 1; padding-inline: 12px; white-space: nowrap; }
         }
     </style>
 </head>
 <body>
-
-    <!-- Dynamic Stage Backdrop & Projector Beam -->
-    <div class="stage-backdrop">
-        <div class="projector-beam" aria-hidden="true"></div>
-    </div>
-    <div class="scanlines" aria-hidden="true"></div>
-
-    <!-- 35mm Celluloid Film Sprocket Track (Top) -->
-    <header class="film-track top-track" aria-hidden="true">
-        <div class="sprocket-ribbon">
-            <!-- 16 Sprocket Units for seamless looping drift -->
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SJ • ROLL 404</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">FRAME OUT OF BOUNDS</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">KODAK 5219</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">24.00 FPS</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">CUTTING ROOM FLOOR</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">TAPE UNTHREADED</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">00:04:04:00</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">EMULSION LOST</span></div>
-            <!-- Duplicate set for infinite CSS transform loop -->
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SJ • ROLL 404</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">FRAME OUT OF BOUNDS</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">KODAK 5219</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">24.00 FPS</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">CUTTING ROOM FLOOR</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">TAPE UNTHREADED</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">00:04:04:00</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">EMULSION LOST</span></div>
-        </div>
+    <header class="top">
+        <a class="top-name" href="/Portfolio/">Semon Jacob</a>
+        <nav aria-label="Main">
+            <a href="/Portfolio/#projects">Projects</a>
+            <a href="/Portfolio/#experience">Experience</a>
+            <a href="/Portfolio/#skills">Skills</a>
+            <a href="/Portfolio/#contact">Contact</a>
+        </nav>
     </header>
 
-    <!-- Main 404 Error Content -->
-    <main class="error-stage" role="main">
-        
-        <!-- Slate / Clapper Metadata Badge -->
-        <div class="slate-badge" aria-label="Scene Slate Metadata">
-            <span class="tag"><span class="live-dot"></span> TAKE REJECTED</span>
-            <span class="slate-divider">|</span>
-            <span>SCENE: <strong style="color: var(--text-main);">404_NOT_FOUND</strong></span>
-            <span class="slate-divider">|</span>
-            <span>ROLL: <strong style="color: var(--accent-cyan);">MISSING</strong></span>
-            <span class="slate-divider">|</span>
-            <span id="timecodeDisplay">TC 00:04:04:18</span>
-        </div>
-
-        <!-- Centerpiece: Film Reel Lost Animation -->
-        <div class="film-reel-stage" aria-label="Animated illustration of a lost, unspooling film reel">
-            
-            <!-- SVG Vintage Cinema Reel -->
-            <svg class="film-reel-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cinema film reel spinning freely with snapped film">
-                <defs>
-                    <!-- Metallic gradient for reel rim -->
-                    <radialGradient id="reelMetallic" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#3a3d52" />
-                        <stop offset="60%" stop-color="#242636" />
-                        <stop offset="85%" stop-color="#141520" />
-                        <stop offset="100%" stop-color="#0b0c12" />
-                    </radialGradient>
-                    <!-- Film core gradient -->
-                    <radialGradient id="filmCore" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#1a1c24" />
-                        <stop offset="70%" stop-color="#2c1e28" />
-                        <stop offset="100%" stop-color="#ff2e7e" stop-opacity="0.25" />
-                    </radialGradient>
-                    <!-- Snapped edge clip -->
-                    <linearGradient id="neonGlow" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#ff2e7e" />
-                        <stop offset="100%" stop-color="#22d3d3" />
-                    </linearGradient>
-                </defs>
-
-                <!-- Outer Rim Ring Shadow & Bevel -->
-                <circle cx="120" cy="120" r="110" stroke="#252738" stroke-width="6" />
-                <circle cx="120" cy="120" r="104" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" />
-                
-                <!-- Rotating Reel Flange -->
-                <g class="reel-wheel">
-                    <!-- Film wrapped on core (nearly empty / depleted reel) -->
-                    <circle cx="120" cy="120" r="54" fill="url(#filmCore)" stroke="#ff2e7e" stroke-width="1" stroke-opacity="0.4" />
-                    <circle cx="120" cy="120" r="48" stroke="#12131a" stroke-width="3" stroke-dasharray="4 2" />
-                    <circle cx="120" cy="120" r="42" stroke="rgba(255, 46, 126, 0.3)" stroke-width="1.5" />
-
-                    <!-- Reel Flange Face (Dark Cast Aluminum) -->
-                    <circle cx="120" cy="120" r="102" fill="url(#reelMetallic)" fill-opacity="0.85" stroke="#33374d" stroke-width="2" />
-
-                    <!-- 6 Classic 35mm Projector Speed Holes (Cutouts) -->
-                    <!-- Hole 1 (0 deg) -->
-                    <circle cx="120" cy="48" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="120" cy="48" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-                    
-                    <!-- Hole 2 (60 deg) -->
-                    <circle cx="182" cy="84" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="182" cy="84" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-
-                    <!-- Hole 3 (120 deg) -->
-                    <circle cx="182" cy="156" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="182" cy="156" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-
-                    <!-- Hole 4 (180 deg) -->
-                    <circle cx="120" cy="192" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="120" cy="192" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-
-                    <!-- Hole 5 (240 deg) -->
-                    <circle cx="58" cy="156" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="58" cy="156" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-
-                    <!-- Hole 6 (300 deg) -->
-                    <circle cx="58" cy="84" r="22" fill="#0a0b10" stroke="#484d68" stroke-width="3" />
-                    <circle cx="58" cy="84" r="17" stroke="rgba(34, 211, 211, 0.3)" stroke-width="1" />
-
-                    <!-- 3 Support Spoke Ridges -->
-                    <line x1="120" y1="20" x2="120" y2="70" stroke="#5a6080" stroke-width="2.5" />
-                    <line x1="120" y1="170" x2="120" y2="220" stroke="#5a6080" stroke-width="2.5" />
-                    <line x1="34" y1="70" x2="76" y2="94" stroke="#5a6080" stroke-width="2.5" />
-                    <line x1="164" y1="146" x2="206" y2="170" stroke="#5a6080" stroke-width="2.5" />
-                    <line x1="34" y1="170" x2="76" y2="146" stroke="#5a6080" stroke-width="2.5" />
-                    <line x1="164" y1="94" x2="206" y2="70" stroke="#5a6080" stroke-width="2.5" />
-
-                    <!-- Central Spindle Hub Plate -->
-                    <circle cx="120" cy="120" r="28" fill="#1e202c" stroke="#5b6182" stroke-width="3" />
-                    <!-- Drive Key Spindle Hole (Square with locking notches) -->
-                    <rect x="113" y="113" width="14" height="14" rx="2" fill="#0a0b10" stroke="#22d3d3" stroke-width="1.5" />
-                    <!-- Hub Screws -->
-                    <circle cx="106" cy="120" r="2" fill="#8e94b2" />
-                    <circle cx="134" cy="120" r="2" fill="#8e94b2" />
-                    <circle cx="120" cy="106" r="2" fill="#8e94b2" />
-                    <circle cx="120" cy="134" r="2" fill="#8e94b2" />
-                </g>
-
-                <!-- Outer Frame Ring with calibration marks -->
-                <circle cx="120" cy="120" r="102" stroke="rgba(255, 46, 126, 0.4)" stroke-width="1" stroke-dasharray="3 28" />
-            </svg>
-
-            <!-- Snapped / Fluttering Film End (Leaves the reel into thin air) -->
-            <svg class="snapped-film-strip" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Celluloid strip body -->
-                <path d="M 5,30 C 45,15 80,45 125,40" stroke="#1c1d29" stroke-width="28" stroke-linecap="butt" />
-                <path d="M 5,30 C 45,15 80,45 125,40" stroke="#2a202e" stroke-width="26" stroke-linecap="butt" />
-                <!-- Glowing optical boundary -->
-                <path d="M 5,17 C 45,2 80,32 125,27" stroke="rgba(34, 211, 211, 0.4)" stroke-width="1.5" />
-                <path d="M 5,43 C 45,28 80,58 125,53" stroke="rgba(255, 46, 126, 0.4)" stroke-width="1.5" />
-
-                <!-- Sprocket Holes on top edge of moving strip -->
-                <rect x="18" y="19" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="42" y="18" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="66" y="24" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="90" y="32" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="112" y="30" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-
-                <!-- Sprocket Holes on bottom edge of moving strip -->
-                <rect x="18" y="35" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="42" y="34" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="66" y="40" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="90" y="48" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-                <rect x="112" y="46" width="5" height="7" rx="1" fill="#0a0b10" stroke="rgba(255,255,255,0.2)" />
-
-                <!-- Torn / Jagged Celluloid Snap Edge -->
-                <polygon points="125,27 132,32 127,37 134,42 126,47 132,51 125,54" fill="#ff2e7e" />
-                <line x1="125" y1="27" x2="132" y2="32" stroke="#fff" stroke-width="1.5" />
-                <line x1="132" y1="32" x2="127" y2="37" stroke="#fff" stroke-width="1.5" />
-                <line x1="127" y1="37" x2="134" y2="42" stroke="#fff" stroke-width="1.5" />
-                <line x1="134" y1="42" x2="126" y2="47" stroke="#fff" stroke-width="1.5" />
-                <line x1="126" y1="47" x2="132" y2="51" stroke="#fff" stroke-width="1.5" />
-                <line x1="132" y1="51" x2="125" y2="54" stroke="#fff" stroke-width="1.5" />
-            </svg>
-
-            <!-- Curled, unspooled celluloid tail resting at base -->
-            <svg class="lost-celluloid-tail" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Dropped unthreaded film ribbon loop -->
-                <path d="M 20,25 C 60,60 110,65 160,35 C 195,15 240,40 270,75" stroke="#171822" stroke-width="20" stroke-linecap="round" />
-                <path d="M 20,25 C 60,60 110,65 160,35 C 195,15 240,40 270,75" stroke="#222332" stroke-width="18" stroke-linecap="round" />
-                <path d="M 20,25 C 60,60 110,65 160,35 C 195,15 240,40 270,75" stroke="rgba(34, 211, 211, 0.2)" stroke-width="1.5" />
-                <!-- Text on severed leader -->
-                <text x="75" y="45" font-family="'JetBrains Mono', monospace" font-size="8" fill="#ffb100" font-weight="700" letter-spacing="2">HEAD LEADER // END OF ROLL</text>
-            </svg>
-        </div>
-
-        <!-- Audio Track Flatline Readout -->
-        <div class="audio-track-strip" aria-label="Audio Waveform Status">
-            <span>OPTICAL TRACK:</span>
-            <div class="waveform-graphic">
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar"></span>
-                <span class="wave-bar cut-flat" title="Audio Signal Lost"></span>
-            </div>
-            <span style="color: var(--accent-red); font-weight: 700;">[SIGNAL LOST]</span>
-        </div>
-
-        <!-- Dramatic Headline -->
-        <div class="error-code-wrapper">
-            <span class="error-code" aria-label="Error 404">404</span>
-            <span class="error-code-ghost" aria-hidden="true">404</span>
-        </div>
-        
-        <h1 class="error-title">CUT NOT FOUND: <span>THE REEL HAS RUN OUT</span></h1>
-        
-        <p class="error-desc">
-            The frame or sequence you're attempting to project was trimmed in post-production, severed from the master timeline, or never captured in the take. Don't worry—the main timeline is intact.
-        </p>
-
-        <!-- Primary Return & Navigation Controls -->
-        <div class="actions-group">
-            <a href="/Portfolio/" class="btn-action btn-primary" id="returnHomeBtn" title="Return to Portfolio Home">
-                <i class="fa-solid fa-film btn-icon-pulse"></i>
-                RETURN TO TIMELINE
-            </a>
-            <a href="/Portfolio/#projects" class="btn-action btn-secondary" title="View Portfolio Projects">
-                <i class="fa-solid fa-clapperboard"></i>
-                BROWSE PROJECTS
-            </a>
-        </div>
-
-        <!-- Quick Jump Links to Core Portfolio Anchors -->
-        <nav class="timeline-jumps" aria-label="Quick Timeline Markers">
-            <span class="jump-label"><i class="fa-solid fa-bookmark" style="margin-right: 4px;"></i> QUICK MARKS:</span>
-            <a href="/Portfolio/#home" class="jump-link"><span class="timecode">00:00</span> Intro / Reel</a>
-            <a href="/Portfolio/#about" class="jump-link"><span class="timecode">00:18</span> About Semon</a>
-            <a href="/Portfolio/#experience" class="jump-link"><span class="timecode">00:42</span> Production Experience</a>
-            <a href="/Portfolio/#projects" class="jump-link"><span class="timecode">01:15</span> Video & Media Cuts</a>
-            <a href="/Portfolio/#skills" class="jump-link"><span class="timecode">01:48</span> Technical Stack</a>
-            <a href="/Portfolio/#contact" class="jump-link"><span class="timecode">02:40</span> Contact / Book</a>
-        </nav>
-
-        <!-- Bottom Status Bar & Sound Toggle -->
-        <div class="stage-footer">
-            <span>SEMON JACOB // MULTIMEDIA CREATOR PORTFOLIO</span>
-            <span>•</span>
-            <button id="projectorSoundBtn" class="audio-toggle-btn" type="button" aria-pressed="false" title="Toggle cinematic vintage projector audio ambience">
-                <i class="fa-solid fa-volume-xmark" id="soundIcon"></i>
-                <span id="soundLabel">PROJECTOR AMBIENCE</span>
+    <main>
+        <div class="stage" id="stage">
+            <span class="four" aria-hidden="true">4</span>
+            <span class="four" aria-hidden="true">4</span>
+            <img src="/Portfolio/assets/resume/semon-cutout.webp" alt="" width="1200" height="1200">
+            <button class="page" id="page" type="button" aria-label="Catch the missing page" hidden>
+                <svg viewBox="0 0 88 118" aria-hidden="true">
+                    <g class="legs" fill="none" stroke="#1f1216" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 90v22h-9"/><path d="M54 90v22h-9"/></g>
+                    <path d="M8 4h52l20 20v70H8z" fill="#fff" stroke="#1f1216" stroke-width="4" stroke-linejoin="round"/>
+                    <path d="M60 4v20h20" fill="#f0c9c4" stroke="#1f1216" stroke-width="4" stroke-linejoin="round"/>
+                    <g class="awake"><circle cx="31" cy="46" r="10" fill="#fff" stroke="#1f1216" stroke-width="4"/><circle cx="57" cy="46" r="10" fill="#fff" stroke="#1f1216" stroke-width="4"/><circle cx="28" cy="46" r="4" fill="#1f1216"/><circle cx="54" cy="46" r="4" fill="#1f1216"/><ellipse cx="44" cy="72" rx="7" ry="9" fill="#1f1216"/></g>
+                    <g class="asleep" fill="none" stroke="#1f1216" stroke-width="4" stroke-linecap="round"><path d="M22 46q9 8 18 0M48 46q9 8 18 0M36 70q8 7 16 0"/></g>
+                </svg>
             </button>
-            <span>•</span>
-            <span style="color: var(--text-muted);"><kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 3px; font-size: 0.65rem;">ESC</kbd> Return Home</span>
         </div>
-
+        <div class="lost">
+            <div>
+                <h1 id="title">Nine hands. Still can’t find this page.</h1>
+                <div class="hands" id="hands" aria-hidden="true" hidden></div>
+                <p id="say" role="status">The link is wrong, or the page has moved.</p>
+            </div>
+            <div class="lost-links">
+                <a class="btn" href="/Portfolio/">Go to home page</a>
+                <a class="btn plain" href="/Portfolio/#projects">See projects</a>
+                <button class="btn plain" id="again" type="button" hidden>Play again</button>
+            </div>
+        </div>
     </main>
 
-    <!-- 35mm Celluloid Film Sprocket Track (Bottom) -->
-    <footer class="film-track bottom-track" aria-hidden="true">
-        <div class="sprocket-ribbon">
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SAFETY FILM • NO SIGNAL</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SEMON JACOB PORTFOLIO</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">RE-THREAD PROJECTOR</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SCENE 404 // TAKE 01</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">COLOR TIMING: REC.709</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">AUDIO CHANNEL: MUTED</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">ASPECT RATIO 2.39:1</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">END OF TAPE</span></div>
-            <!-- Duplicate for infinite drift -->
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SAFETY FILM • NO SIGNAL</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SEMON JACOB PORTFOLIO</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">RE-THREAD PROJECTOR</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">SCENE 404 // TAKE 01</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">COLOR TIMING: REC.709</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">AUDIO CHANNEL: MUTED</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">ASPECT RATIO 2.39:1</span></div>
-            <div class="sprocket-cell"><span class="sprocket-hole"></span><span class="film-edge-code">END OF TAPE</span></div>
-        </div>
-    </footer>
-
-    <!-- Interactive Script: Timecode Ticker, Keyboard Escape, & Optional Web Audio Projector Sound -->
     <script>
-        (function() {
-            // 1. Dynamic Live 24fps Timecode ticker on the clapper slate
-            const tcEl = document.getElementById('timecodeDisplay');
-            let frame = 18;
-            let seconds = 4;
-            let minutes = 4;
-            
-            setInterval(() => {
-                frame++;
-                if (frame >= 24) {
-                    frame = 0;
-                    seconds++;
-                    if (seconds >= 60) {
-                        seconds = 0;
-                        minutes++;
-                    }
-                }
-                const fStr = frame < 10 ? '0' + frame : frame;
-                const sStr = seconds < 10 ? '0' + seconds : seconds;
-                const mStr = minutes < 10 ? '0' + minutes : minutes;
-                if (tcEl) {
-                    tcEl.textContent = `TC 00:${mStr}:${sStr}:${fStr}`;
-                }
-            }, 1000 / 24);
+    // Catch the missing page: it runs, hides from the mouse, gets tired, and never covers Semon's face
+    (() => {
+        const $ = (id) => document.getElementById(id);
+        const stage = $('stage'), page = $('page'), say = $('say'), title = $('title'), hands = $('hands'), again = $('again');
+        const him = stage.querySelector('img');
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lost = title.textContent;
+        const wrong = [
+            'Wrong page. That was the call sheet.',
+            'Wrong page. That was the lunch bill.',
+            'Take 3. It blinked.',
+            'The client wants one small change.',
+            'That was final_v2.',
+            'That was final_v2_REALLY_final.',
+            'The battery died. Again, please.',
+            'So close. That one was a tea stain.'
+        ];
+        const TOTAL = wrong.length + 1;
+        for (let i = 0; i < TOTAL; i++) hands.append(document.createElement('i'));
 
-            // 2. Keyboard shortcut: Esc or Space or Backspace to Return Home
-            window.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' || e.key === 'Home') {
-                    window.location.href = document.getElementById('returnHomeBtn').href;
-                }
-            });
+        const at = { x: 0, y: 0 }, mouse = { x: 0, y: 0, on: false };
+        let heading = 0, got = 0, began = 0, frozen = 0, breath = 1, tired = false, won = false, last = 0, W = 0, H = 0, w = 0, h = 0, face = null;
 
-            // 3. Subtle Vintage Projector Sound Generator (Pure Web Audio API - No external files)
-            let audioCtx = null;
-            let isPlaying = false;
-            let projectorInterval = null;
-            const soundBtn = document.getElementById('projectorSoundBtn');
-            const soundIcon = document.getElementById('soundIcon');
-            const soundLabel = document.getElementById('soundLabel');
+        const measure = () => {
+            W = stage.clientWidth; H = stage.clientHeight; w = page.offsetWidth; h = page.offsetHeight;
+            const size = him.offsetHeight, left = W / 2 - him.offsetWidth * 0.515, top = H * 1.02 - size;
+            face = { x: left + size * 0.49, y: top + size * 0.2, rx: size * 0.12 + w / 2, ry: size * 0.17 + h / 2 };
+        };
+        const keepIn = () => {
+            at.x = Math.max(w / 2, Math.min(W - w / 2, at.x));
+            at.y = Math.max(h / 2, Math.min(H - h / 2, at.y));
+            const dx = (at.x - face.x) / face.rx, dy = (at.y - face.y) / face.ry, d = Math.hypot(dx, dy);
+            if (d < 1) {   // slide round the face, sideways or below, never above it
+                const a = Math.atan2(dy < -0.2 ? 0.1 : dy, dx || 0.01);
+                at.x = face.x + Math.cos(a) * face.rx;
+                at.y = Math.max(h / 2, Math.min(H - h / 2, face.y + Math.sin(a) * face.ry));
+            }
+        };
+        const draw = () => {
+            const flip = Math.cos(heading) > 0 ? -1 : 1;
+            page.style.transform = `translate(${at.x - w / 2}px, ${at.y - h / 2}px)`;
+            page.firstElementChild.style.scale = `${flip} 1`;
+        };
+        const jump = () => {   // new spot on the other side of the stage
+            const right = at.x < W / 2;
+            at.x = W * (right ? 0.7 + Math.random() * 0.25 : 0.05 + Math.random() * 0.25);
+            at.y = H * (0.2 + Math.random() * 0.65);
+            heading = Math.random() * Math.PI * 2;
+            keepIn(); draw();
+        };
 
-            function toggleProjectorAudio() {
-                if (!audioCtx) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (AudioContextClass) {
-                        audioCtx = new AudioContextClass();
-                    }
-                }
-
-                if (!audioCtx) return;
-
-                if (audioCtx.state === 'suspended') {
-                    audioCtx.resume();
-                }
-
-                isPlaying = !isPlaying;
-
-                if (isPlaying) {
-                    soundBtn.classList.add('active');
-                    soundBtn.setAttribute('aria-pressed', 'true');
-                    soundIcon.className = 'fa-solid fa-volume-high';
-                    soundLabel.textContent = 'SOUND PLAYING';
-
-                    // Periodic subtle mechanical shutter click (24 clicks per second grouped into projector rhythm)
-                    projectorInterval = setInterval(() => {
-                        if (!isPlaying || !audioCtx) return;
-                        try {
-                            // Gentle shutter tick
-                            const osc = audioCtx.createOscillator();
-                            const gain = audioCtx.createGain();
-                            const filter = audioCtx.createBiquadFilter();
-
-                            filter.type = 'lowpass';
-                            filter.frequency.value = 850;
-
-                            osc.type = 'triangle';
-                            osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-                            osc.frequency.exponentialRampToValueAtTime(35, audioCtx.currentTime + 0.035);
-
-                            gain.gain.setValueAtTime(0.045, audioCtx.currentTime);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.035);
-
-                            osc.connect(filter);
-                            filter.connect(gain);
-                            gain.connect(audioCtx.destination);
-
-                            osc.start();
-                            osc.stop(audioCtx.currentTime + 0.04);
-                        } catch (err) {
-                            // audio context error ignore
-                        }
-                    }, 41.6); // ~24 fps clicks
-
+        const step = (now) => {
+            const dt = Math.min(now - last, 50) / 1000;
+            last = now;
+            if (!won && now > frozen) {
+                page.classList.remove('caught');
+                if (calm) {
+                    if (now > frozen + 1800) { jump(); frozen = now; }
                 } else {
-                    soundBtn.classList.remove('active');
-                    soundBtn.setAttribute('aria-pressed', 'false');
-                    soundIcon.className = 'fa-solid fa-volume-xmark';
-                    soundLabel.textContent = 'PROJECTOR AMBIENCE';
-                    if (projectorInterval) {
-                        clearInterval(projectorInterval);
-                        projectorInterval = null;
-                    }
+                    const dx = at.x - mouse.x, dy = at.y - mouse.y;
+                    const scared = mouse.on && Math.hypot(dx, dy) < 190 && !tired;
+                    breath = Math.max(0, Math.min(1, breath + dt * (scared ? -0.8 : 0.7)));
+                    if (breath === 0) tired = true;
+                    if (tired && breath > 0.7) tired = false;
+                    let want = heading + (Math.random() - 0.5) * 9 * dt;
+                    if (scared) want = Math.atan2(dy, dx);
+                    const edge = 40;
+                    let vx = Math.cos(want), vy = Math.sin(want);
+                    if (at.x < w / 2 + edge) vx = Math.abs(vx) + 0.4; else if (at.x > W - w / 2 - edge) vx = -Math.abs(vx) - 0.4;
+                    if (at.y < h / 2 + edge / 2) vy = Math.abs(vy) + 0.4; else if (at.y > H - h / 2 - edge / 2) vy = -Math.abs(vy) - 0.4;
+                    want = Math.atan2(vy, vx);
+                    const turn = Math.atan2(Math.sin(want - heading), Math.cos(want - heading));
+                    heading += turn * Math.min(1, dt * 9);
+                    const pace = (130 + got * 16) * Math.min(1.3, Math.max(0.8, W / 900)) * (scared ? 2 : tired ? 0.45 : 1);
+                    at.x += Math.cos(heading) * pace * dt;
+                    at.y += Math.sin(heading) * pace * dt;
+                    keepIn(); draw();
                 }
             }
+            if (!won) requestAnimationFrame(step);
+        };
 
-            if (soundBtn) {
-                soundBtn.addEventListener('click', toggleProjectorAudio);
+        const hop = () => { stage.classList.remove('hop'); void him.offsetWidth; stage.classList.add('hop'); };
+        const grab = () => {
+            const now = performance.now();
+            if (won || page.classList.contains('caught')) return;
+            began ||= now;
+            hands.children[got++].classList.add('got');
+            page.classList.add('caught');
+            hop();
+            if (got < TOTAL) {
+                say.textContent = wrong[got - 1];
+                frozen = now + 550;
+                setTimeout(() => { if (!won) jump(); }, 540);
+                return;
             }
-        })();
-    </script>
-    <script>
-        // The live site sits under /Portfolio/; the local server runs at the root
-        if (!location.pathname.startsWith('/Portfolio')) {
-            document.querySelectorAll('a[href^="/Portfolio/"]').forEach(a => {
-                a.setAttribute('href', a.getAttribute('href').replace('/Portfolio/', '/'));
-            });
-        }
+            won = true;
+            page.classList.add('won');
+            title.textContent = 'Caught it. The page is blank.';
+            say.textContent = `All nine hands, ${((now - began) / 1000).toFixed(1)} seconds. The home page has real films.`;
+            again.hidden = false;
+            measure(); keepIn(); draw();   // the text box may have grown
+        };
+        const start = () => {
+            got = 0; began = 0; won = false; breath = 1; tired = false; frozen = 0;
+            [...hands.children].forEach((i) => i.classList.remove('got'));
+            page.classList.remove('won', 'caught');
+            title.textContent = lost;
+            say.textContent = 'There it goes! Catch it nine times, once for each hand.';
+            again.hidden = true; page.hidden = false; hands.hidden = false;
+            measure();
+            at.x = W; at.y = H * 0.75; heading = Math.PI;
+            keepIn(); draw();
+            last = performance.now();
+            requestAnimationFrame(step);
+        };
+
+        page.addEventListener('pointerdown', (e) => { e.stopPropagation(); grab(); });
+        page.addEventListener('click', (e) => { if (e.detail === 0) grab(); });   // keyboard
+        stage.addEventListener('pointerdown', () => {
+            if (won || page.hidden || page.classList.contains('caught')) return;
+            began ||= performance.now();
+            say.textContent = 'Missed. It’s laughing at you.';
+        });
+        stage.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const box = stage.getBoundingClientRect();
+            Object.assign(mouse, { x: e.clientX - box.left, y: e.clientY - box.top, on: true });
+        });
+        stage.addEventListener('pointerleave', () => { mouse.on = false; });
+        again.addEventListener('click', () => { start(); page.focus({ preventScroll: true }); });
+        addEventListener('resize', () => { if (!page.hidden) { measure(); keepIn(); draw(); } });
+        setTimeout(() => { him.complete ? start() : him.addEventListener('load', start, { once: true }); }, calm ? 0 : 1300);
+    })();
     </script>
 </body>
 </html>
